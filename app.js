@@ -2085,6 +2085,117 @@
   }
 
   /* =========================================================
+     18. MEMORY ALBUM (11 PHOTOS + 1 VIDEO) & LIGHTBOX
+     ========================================================= */
+  function initMemoryAlbum() {
+    const grid = document.getElementById('memory-grid');
+    const videoEl = document.getElementById('memory-video');
+    const lightbox = document.getElementById('memory-lightbox');
+    const backdrop = document.getElementById('lightbox-backdrop');
+    const btnClose = document.getElementById('lightbox-close');
+    const btnPrev = document.getElementById('lightbox-prev');
+    const btnNext = document.getElementById('lightbox-next');
+    const imgEl = document.getElementById('lightbox-img');
+    const countEl = document.getElementById('lightbox-count');
+    const captionEl = document.getElementById('lightbox-caption');
+    const btnUsePolaroid = document.getElementById('lightbox-use-polaroid');
+
+    const MEMORIES = [
+      { src: 'assets/memories/vai-ke-vai-1.jpg', caption: 'Vai kề vai · Tấm ảnh Locket quen thuộc của hai đứa' },
+      { src: 'assets/memories/vai-ke-vai-2.jpg', caption: 'Cùng nhau · Giơ tay chữ V nè' },
+      { src: 'assets/memories/chi-em-than-thiet.jpg', caption: '“Chị em thân thiết” · Bắn tim Locket' },
+      { src: 'assets/memories/chung-nhan-scip.jpg', caption: 'SCIP Hoa Phượng Đỏ 2026 · Hai tấm bằng cạnh nhau' },
+      { src: 'assets/memories/meet-chong-cam.jpg', caption: 'Google Meet · Quỳnh chống cằm nghe An kể chuyện' },
+      { src: 'assets/memories/meet-hai-nguoi.jpg', caption: 'Phòng họp 2 người · Khánh Quỳnh & Huỳnh Gia An' },
+      { src: 'assets/memories/call-cuoi-mim.jpg', caption: 'Gọi video · Nụ cười hiền qua màn hình' },
+      { src: 'assets/memories/photobooth-sao.jpg', caption: 'Photobooth bầu trời sao · Chỉ má xinh' },
+      { src: 'assets/memories/selfie-ao-trang.jpg', caption: 'Áo trắng & má lúm · Nắng trong lớp' },
+      { src: 'assets/memories/selfie-can-mat.jpg', caption: 'Góc cận siêu đáng yêu · Má lúm đồng tiền' },
+      { src: 'assets/memories/selfie-buoi-toi.jpg', caption: 'Buổi tối đi dạo · Cười tươi cùng An' }
+    ];
+
+    let activeIdx = 0;
+    let musicWasPlayingBeforeVideo = false;
+
+    function openLightbox(idx) {
+      if (!lightbox || !imgEl) return;
+      activeIdx = (idx + MEMORIES.length) % MEMORIES.length;
+      const item = MEMORIES[activeIdx];
+      imgEl.src = item.src;
+      imgEl.alt = item.caption;
+      if (countEl) countEl.textContent = `${activeIdx + 1} / ${MEMORIES.length}`;
+      if (captionEl) captionEl.textContent = item.caption;
+      lightbox.hidden = false;
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.hidden = true;
+    }
+
+    if (grid) {
+      grid.innerHTML = '';
+      MEMORIES.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'memory-card';
+        card.innerHTML = `
+          <div class="memory-thumb">
+            <img src="${item.src}" alt="${item.caption}" loading="lazy">
+          </div>
+          <span class="memory-caption">${item.caption}</span>
+        `;
+        card.addEventListener('click', () => openLightbox(idx));
+        grid.appendChild(card);
+      });
+    }
+
+    if (backdrop) backdrop.addEventListener('click', closeLightbox);
+    if (btnClose) btnClose.addEventListener('click', closeLightbox);
+    if (btnPrev) btnPrev.addEventListener('click', () => openLightbox(activeIdx - 1));
+    if (btnNext) btnNext.addEventListener('click', () => openLightbox(activeIdx + 1));
+
+    if (btnUsePolaroid) {
+      btnUsePolaroid.addEventListener('click', () => {
+        const item = MEMORIES[activeIdx];
+        if (polaroidPhoto && item) {
+          polaroidPhoto.src = item.src;
+          polaroidPhoto.alt = item.caption;
+          setDevelopLevel(100);
+        }
+        closeLightbox();
+        if (polaroid) {
+          polaroid.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || lightbox.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') openLightbox(activeIdx - 1);
+      else if (e.key === 'ArrowRight') openLightbox(activeIdx + 1);
+    });
+
+    if (videoEl && bgMusic) {
+      videoEl.addEventListener('play', () => {
+        if (!bgMusic.paused) {
+          musicWasPlayingBeforeVideo = true;
+          bgMusic.pause();
+        }
+      });
+      const maybeResumeMusic = () => {
+        if (musicWasPlayingBeforeVideo) {
+          musicWasPlayingBeforeVideo = false;
+          startMusic();
+        }
+      };
+      videoEl.addEventListener('pause', maybeResumeMusic);
+      videoEl.addEventListener('ended', maybeResumeMusic);
+    }
+  }
+
+  /* =========================================================
      17. INITIALIZE EVERYTHING
      ========================================================= */
   renderRhythmChart();
@@ -2094,4 +2205,5 @@
   initAtmosphere();
   initCompanion();
   initMorphEmblem();
+  initMemoryAlbum();
 })();
