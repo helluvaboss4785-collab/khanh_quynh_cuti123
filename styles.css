@@ -992,62 +992,6 @@ input:focus-visible {
   pointer-events: auto;
 }
 
-.chapter-nav {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(255, 251, 242, 0.9);
-  border: 1px solid var(--border-soft);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 24px -16px rgba(74, 52, 31, 0.35);
-}
-
-.nav-morph-pill {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 0;
-  width: 60px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--caramel) 0%, var(--peach) 100%);
-  box-shadow: 0 6px 14px -6px rgba(181, 116, 53, 0.65);
-  z-index: 0;
-  pointer-events: none;
-  transition:
-    transform 0.52s cubic-bezier(0.34, 1.38, 0.64, 1),
-    width 0.42s cubic-bezier(0.34, 1.38, 0.64, 1);
-}
-
-.chapter-link {
-  position: relative;
-  z-index: 1;
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 10px;
-  border-radius: 999px;
-  text-decoration: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: color 0.28s ease, transform 0.2s ease;
-}
-
-.chapter-link:hover {
-  color: var(--ink);
-}
-
-.chapter-link.is-active {
-  color: #FFFBF2;
-}
-
 .hud-btn {
   appearance: none;
   display: inline-flex;
@@ -1328,7 +1272,7 @@ input:focus-visible {
    CHAPTER 1: HERO & DATA ART
    ========================================================= */
 .chapter--hero {
-  padding-top: clamp(24px, 4vw, 48px);
+  padding-top: clamp(78px, 8vw, 94px);
 }
 
 .hero-header {
@@ -2766,12 +2710,6 @@ input:focus-visible {
 /* =========================================================
    RESPONSIVE BREAKPOINTS (1440 / 1024 / 768 / 390 / 320)
    ========================================================= */
-@media (max-width: 1024px) {
-  .chapter-nav {
-    display: none;
-  }
-}
-
 @media (max-width: 960px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2784,6 +2722,20 @@ input:focus-visible {
 }
 
 @media (max-width: 680px) {
+  .wrap {
+    padding: 0 14px;
+  }
+  .chapter {
+    padding: 72px 0 96px;
+  }
+  .chapter--hero {
+    padding-top: 76px;
+  }
+  .filter-pill,
+  .tab-btn {
+    font-size: 12.5px;
+    padding: 7px 12px;
+  }
   .notebook-grid,
   .wishes-grid,
   .quiz-opts {
@@ -2815,6 +2767,14 @@ input:focus-visible {
 }
 
 @media (max-width: 420px) {
+  .card-surface {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+  .envelope-3d {
+    width: min(310px, 86vw);
+    height: 208px;
+  }
   .stats-grid {
     grid-template-columns: 1fr;
   }
@@ -3311,31 +3271,79 @@ input:focus-visible {
   .finale-floral {
     display: none;
   }
-  .companion-wrap {
-    right: 12px;
-    bottom: 76px;
+  .scene-pager {
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateY(16px);
+  }
+  .scene-pager.is-visible {
+    transform: translateY(0);
+  }
+  .pager-pill {
+    padding: 5px 6px;
+    gap: 4px;
   }
   .pager-indicator {
     display: none;
   }
   .pager-btn {
-    font-size: 13px;
-    padding: 8px 14px;
+    font-size: 12.5px;
+    padding: 8px 13px;
+  }
+  .companion-wrap {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .companion-bot {
+    padding: 7px 8px 6px;
+    border-radius: 16px;
   }
   .bot-face {
-    width: 68px;
-    height: 42px;
+    width: 56px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .bot-ears {
+    top: -5px;
+    left: 10px;
+    right: 10px;
+  }
+  .bot-ear {
+    width: 11px;
+    height: 8px;
   }
   .bot-eyes {
-    gap: 10px;
+    gap: 8px;
+  }
+  .bot-eye-slot {
+    width: 16px;
+    height: 16px;
   }
   .bot-eye {
-    width: 16px;
-    height: 18px;
+    width: 14px;
+    height: 15px;
+    border-radius: 6px;
+  }
+  .bot-pupil {
+    width: 5px;
+    height: 5px;
+  }
+  .bot-label {
+    font-size: 9px;
+    margin-top: 3px;
   }
   .bot-bubble {
     font-size: 11.5px;
     padding: 7px 10px;
+    max-width: 220px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px) scale(0.95);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .companion-wrap.is-speaking .bot-bubble {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 

@@ -568,8 +568,6 @@
 
   const burstLayer = document.getElementById('burst-layer');
   const atmCanvas = document.getElementById('atmosphere-canvas');
-  const navLinks = Array.from(document.querySelectorAll('.chapter-link'));
-  const navMorphPill = document.getElementById('nav-morph-pill');
   const morphEmblemBtn = document.getElementById('morph-emblem-btn');
   const morphEmblemPath = document.getElementById('morph-emblem-path');
   const morphEmblemLabel = document.getElementById('morph-emblem-label');
@@ -1391,11 +1389,7 @@
     nextSec.scrollTop = 0;
     revealSectionContent(nextSec);
 
-    // Update top nav morph pill & bottom pager
-    navLinks.forEach((link, i) => {
-      link.classList.toggle('is-active', i === currentSecIdx);
-    });
-    updateNavMorphPill();
+    // Update bottom pager
     if (btnPrevSec) btnPrevSec.disabled = currentSecIdx <= 0;
     if (btnNextSec) btnNextSec.disabled = currentSecIdx >= sections.length - 1;
     if (pagerIndicator) {
@@ -1410,8 +1404,12 @@
     }
     if (currentSecIdx === sections.length - 1 && companionBot && botBubble) {
       companionBot.classList.add('is-happy');
+      if (companionWrap) companionWrap.classList.add('is-speaking');
       botBubble.textContent = '10/12 rồi, Quỳnh bấm nút TRUE phía trên đi nha 💗🐄';
-      setTimeout(() => companionBot.classList.remove('is-happy'), 2500);
+      setTimeout(() => {
+        companionBot.classList.remove('is-happy');
+        if (companionWrap) companionWrap.classList.remove('is-speaking');
+      }, 3200);
     }
   }
 
@@ -1423,29 +1421,12 @@
     sec.addEventListener('scroll', onScroll, { passive: true });
   });
 
-  function updateNavMorphPill() {
-    if (!navMorphPill) return;
-    const activeLink = navLinks[currentSecIdx];
-    if (!activeLink || !activeLink.offsetWidth) return;
-    navMorphPill.style.width = `${activeLink.offsetWidth}px`;
-    navMorphPill.style.transform = `translateX(${activeLink.offsetLeft}px)`;
-  }
-
-  window.addEventListener('resize', updateNavMorphPill, { passive: true });
-  setTimeout(updateNavMorphPill, 60);
-
   if (btnPrevSec) {
     btnPrevSec.addEventListener('click', () => goToSection(currentSecIdx - 1));
   }
   if (btnNextSec) {
     btnNextSec.addEventListener('click', () => goToSection(currentSecIdx + 1));
   }
-  navLinks.forEach((link, idx) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      goToSection(idx);
-    });
-  });
 
   window.addEventListener('keydown', (e) => {
     if (gateStep < 2) return;
@@ -1969,6 +1950,7 @@
       companionBot.classList.add(modeClass);
 
       botBubble.textContent = BOT_QUIPS[quipIdx % BOT_QUIPS.length];
+      if (companionWrap) companionWrap.classList.add('is-speaking');
       botBubble.classList.add('is-popping');
       setTimeout(() => botBubble.classList.remove('is-popping'), 260);
       quipIdx += 1;
@@ -1980,7 +1962,8 @@
 
       happyTimer = setTimeout(() => {
         companionBot.classList.remove('is-happy', 'is-wink');
-      }, 2100);
+        if (companionWrap) companionWrap.classList.remove('is-speaking');
+      }, 3000);
     });
   }
 
