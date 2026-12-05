@@ -1,0 +1,49 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f51439225.jpg",
+   "files": [
+    "photo-f51439225-500.jpg",
+    "photo-f51439225-960.jpg",
+    "photo-f51439225-1280.jpg",
+    "photo-f51439225.jpg"
+   ],
+   "id": "f51439225",
+   "alt": "Coffee-morning-breakfast-croissant (24300690486)",
+   "by": "www.Pixel.la Free Stock Photos",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Coffee-morning-breakfast-croissant_(24300690486).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61713103.jpg",
+   "files": [
+    "photo-m61713103-500.jpg",
+    "photo-m61713103-960.jpg",
+    "photo-m61713103.jpg"
+   ],
+   "id": "m61713103",
+   "alt": "Filter coffee dripping into a glass server on a scale, kettles behind, warm low light",
+   "by": "Thomas Martinsen",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Drip_brewing_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m187311853-1200.webp",
+   "files": [
+    "photo-m187311853-1200.webp"
+   ],
+   "id": "m187311853",
+   "alt": "A barista's hands tamping ground coffee in a portafilter beside an espresso machine",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

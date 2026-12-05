@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>An gửi Quỳnh · Từ VEXCODE VR đến 10/12</title>
+  <meta name="description"
+    content="Hành trình 29.222 tin nhắn, mọi mốc thời gian và từng tiểu tiết nhỏ xíu Gia An nhớ về Khánh Quỳnh từ 26/09 đến 10/12.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#FAF4E8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body class="is-locked mood-sun">
+  <a class="skip-link" href="#journey-main">Đi thẳng tới nội dung chính</a>
+
+  <!-- Ambient paper glows & interactive canvas -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+    <div class="morph-blob morph-blob--a"></div>
+    <div class="morph-blob morph-blob--b"></div>
+  </div>
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+  <div id="burst-layer" aria-hidden="true"></div>
+  <div id="dove-layer" class="dove-layer" aria-hidden="true">
+    <svg id="dove-courier" class="dove-courier" viewBox="0 0 220 160" fill="none">
+      <defs>
+        <linearGradient id="doveBodyGrad" x1="60" y1="44" x2="176" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="68%" stop-color="#FFFBF4" />
+          <stop offset="100%" stop-color="#EFE3D0" />
+        </linearGradient>
+        <linearGradient id="doveWingGrad" x1="20" y1="12" x2="106" y2="96" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="58%" stop-color="#FCF7EE" />
+          <stop offset="100%" stop-color="#EAE0CE" />
+        </linearGradient>
+        <linearGradient id="doveBackWingGrad" x1="28" y1="10" x2="96" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F7EFE2" />
+          <stop offset="100%" stop-color="#DFD0B8" />
+        </linearGradient>
+      </defs>
+
+      <!-- Back Wing (layered feathers) -->
+      <g class="dove-wing-back">
+        <path
+          d="M96 82 C88 52, 68 24, 38 10 C42 22, 47 32, 54 40 C42 33, 30 28, 22 26 C31 39, 41 49, 54 57 C44 53, 35 51, 28 52 C42 66, 62 78, 86 86 Z"
+          fill="url(#doveBackWingGrad)" stroke="#D4C2A8" stroke-width="1.2" stroke-linejoin="round" />
+        <path d="M84 74 C70 50, 56 32, 40 16" stroke="#D5C4AA" stroke-width="0.9" stroke-linecap="round" />
+        <path d="M80 78 C64 58, 46 42, 28 31" stroke="#D5C4AA" stroke-width="0.9" stroke-linecap="round" />
+        <path d="M76 82 C60 68, 46 58, 32 54" stroke="#D5C4AA" stroke-width="0.9" stroke-linecap="round" />
+      </g>
+
+      <!-- Fanned Tail Feathers -->
+      <g class="dove-tail">
+        <path d="M58 92 C36 88, 16 94, 5 106 C19 107, 36 104, 58 99 Z" fill="#EFE3D0" stroke="#D4C2A8"
+          stroke-width="1.15" stroke-linejoin="round" />
+        <path d="M58 96 C36 98, 18 107, 8 119 C24 117, 41 112, 62 103 Z" fill="#FBF5EA" stroke="#D4C2A8"
+          stroke-width="1.15" stroke-linejoin="round" />
+        <path d="M60 100 C40 107, 24 118, 16 130 C32 125, 48 118, 66 106 Z" fill="#FFFFFF" stroke="#D8C8B0"
+          stroke-width="1.15" stroke-linejoin="round" />
+        <path d="M54 96 L16 105 M56 100 L18 115 M58 103 L26 124" stroke="#E2D3BC" stroke-width="0.85"
+          stroke-linecap="round" />
+      </g>
+
+      <!-- Tucked feet -->
+      <path d="M86 112 L78 122 M82 119 L74 123 M82 119 L79 125" stroke="#D97B5E" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M96 112 L89 122 M93 119 L85 123" stroke="#C86A4D" stroke-width="1.4" stroke-linecap="round"
+        stroke-linejoin="round" />
+
+      <!-- Dove Body, Graceful Neck & Head -->
+      <path
+        d="M54 94 C62 72, 88 66, 118 72 C133 74, 140 58, 148 50 C156 42, 170 43, 176 52 C180 58, 177 67, 170 72 C164 76, 159 86, 148 98 C132 114, 104 118, 78 112 C64 109, 57 102, 54 94 Z"
+        fill="url(#doveBodyGrad)" stroke="#D8C8B0" stroke-width="1.45" stroke-linejoin="round" />
+
+      <!-- Subtle chest & wing-root shading -->
+      <path d="M68 102 C92 112, 126 108, 148 88 C132 108, 98 116, 68 102 Z" fill="#EADBC6" opacity="0.72" />
+      <path d="M138 66 C145 72, 148 82, 140 94" stroke="#EFE4D2" stroke-width="1.4" stroke-linecap="round" />
+
+      <!-- Upper & Lower Peach Beak (tip precisely at x=192, y=64) -->
+      <path d="M175 56 C183 56, 189 59, 192 64 L174 63 Z" fill="#D97B5E" stroke="#BC5E42" stroke-width="0.95"
+        stroke-linejoin="round" />
+      <path d="M174 63 L191 64 C185 67, 179 68, 173 66 Z" fill="#C7694C" stroke="#BC5E42" stroke-width="0.85"
+        stroke-linejoin="round" />
+
+      <!-- Expressive Eye with dual catchlight & rosy cheek -->
+      <circle cx="165" cy="57" r="3" fill="#2C2119" />
+      <circle cx="166.1" cy="55.9" r="1.05" fill="#FFFBF2" />
+      <circle cx="164.2" cy="58.1" r="0.5" fill="#FFFBF2" opacity="0.7" />
+      <ellipse cx="160" cy="64" rx="4.2" ry="2.2" fill="#F2AE95" opacity="0.62" />
+
+      <!-- Front Wing (detailed multi-feather silhouette) -->
+      <g class="dove-wing-front">
+        <path
+          d="M94 84 C92 52, 74 22, 42 8 C46 21, 52 33, 60 44 C46 34, 30 26, 18 24 C26 37, 38 48, 52 56 C38 50, 24 46, 13 46 C24 58, 38 66, 52 70 C40 68, 30 68, 22 70 C36 80, 58 88, 86 91 Z"
+          fill="url(#doveWingGrad)" stroke="#D5C4AA" stroke-width="1.4" stroke-linejoin="round" />
+        <!-- Feather ribs -->
+        <path d="M84 78 C72 52, 60 32, 44 13" stroke="#E2D3BC" stroke-width="1.05" stroke-linecap="round" />
+        <path d="M80 82 C64 60, 44 40, 22 27" stroke="#E2D3BC" stroke-width="1.05" stroke-linecap="round" />
+        <path d="M76 85 C58 68, 38 56, 17 49" stroke="#E2D3BC" stroke-width="1.05" stroke-linecap="round" />
+        <path d="M72 88 C56 78, 40 72, 26 71" stroke="#E2D3BC" stroke-width="1" stroke-linecap="round" />
+        <!-- Secondary covert curve -->
+        <path d="M88 84 C74 68, 60 58, 46 53" stroke="#EDE2D0" stroke-width="1.6" stroke-linecap="round" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Background audio -->
+  <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
+
+  <!-- Scroll hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Persistent Floating HUD (shown after opening envelope) -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="hud-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Đằng này 🐄💗 Đằng ấy</span>
+        <span class="hud-sub" id="days-counter">03/11 → 10/12 · 37 ngày</span>
+      </div>
+
+      <nav class="chapter-nav" id="chapter-nav" aria-label="Điều hướng các chương">
+        <span class="nav-morph-pill" id="nav-morph-pill" aria-hidden="true"></span>
+        <a class="chapter-link is-active" href="#sec-hero" data-nav="sec-hero">Con số</a>
+        <a class="chapter-link" href="#sec-timeline" data-nav="sec-timeline">Mốc thời gian</a>
+        <a class="chapter-link" href="#sec-dossier" data-nav="sec-dossier">Sổ tay</a>
+        <a class="chapter-link" href="#sec-play" data-nav="sec-play">Góc vui</a>
+        <a class="chapter-link" href="#sec-wishes" data-nav="sec-wishes">Lời chúc</a>
+        <a class="chapter-link" href="#sec-finale" data-nav="sec-finale">10/12</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <button type="button" class="hud-btn" id="btn-mood" aria-label="Đổi bầu không khí nền">
+          <span id="mood-icon" aria-hidden="true">☀️</span>
+          <span id="mood-label">Nắng đông</span>
+        </button>
+        <button type="button" class="hud-btn" id="btn-music" aria-label="Phát hoặc tạm dừng nhạc nền"
+          aria-pressed="false">
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="music-label" id="music-label">Nhạc nền</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       ACT 0: TACTILE 3D ENVELOPE GATE
+       ========================================================= -->
+  <div class="opening-gate" id="opening-gate" role="dialog" aria-modal="true"
+    aria-label="Lá thư từ Gia An gửi Khánh Quỳnh">
+    <div class="letter-stage">
+      <p class="gate-eyebrow">26/09 → 03/11 → 10/12 · Lưu trữ riêng</p>
+      <button type="button" class="envelope-btn" id="open-envelope"
+        aria-label="Mở lá thư từ Gia An gửi Khánh Quỳnh">
+        <div class="envelope-3d">
+          <div class="letter-card-inside" id="letter-card-inside">
+            <div class="letter-emblem" aria-hidden="true">
+              <svg class="letter-heart" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 20.4s-6.9-4.35-9.1-8.22C1.28 9.33 2.55 5.6 6.1 4.82c2.12-.46 4.22.4 5.9 2.28 1.68-1.88 3.78-2.74 5.9-2.28 3.55.78 4.82 4.51 3.2 7.36C18.9 16.05 12 20.4 12 20.4Z"
+                  fill="#D97B5E" />
+                <path d="M8.2 8.2c-.8.45-1.35 1.25-1.5 2.15" stroke="#FFFBF2" stroke-width="1.5"
+                  stroke-linecap="round" opacity="0.75" />
+              </svg>
+            </div>
+            <span>Gửi Khánh Quỳnh (Bắp),</span>
+            <small>29.222 TIN NHẮN · 45 NGÀY</small>
+            <em>Từng mốc thời gian &amp; tiểu tiết nhỏ xíu An cất kỹ</em>
+          </div>
+          <div class="envelope-pocket"></div>
+          <span class="front-label">Từ An gửi Quỳnh</span>
+          <span class="stamp">10·12</span>
+          <div class="envelope-flap-3d"></div>
+          <div class="wax-seal" aria-hidden="true">♥</div>
+        </div>
+      </button>
+
+      <button type="button" class="open-prompt" id="open-prompt">
+        <span class="arrow-bob" aria-hidden="true">↑</span>
+        <span id="open-prompt-text">Bấm vào phong bì để mở nhé</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SCROLLABLE STORY
+       ========================================================= -->
+  <main class="journey-main" id="journey-main">
+
+    <!-- ACT 1: HERO & LIVING DATA ART -->
+    <section class="chapter chapter--hero is-current" id="sec-hero" aria-label="Mở đầu và những con số thật">
+      <div class="wrap">
+        <div class="hero-header reveal">
+          <button type="button" class="morph-emblem-btn" id="morph-emblem-btn"
+            aria-label="Biểu tượng biến hình · bấm để đổi hình">
+            <svg class="morph-emblem-svg" viewBox="-60 -60 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="morphEmblemGrad" x1="-40" y1="-40" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#D97B5E" />
+                  <stop offset="55%" stop-color="#DFA23A" />
+                  <stop offset="100%" stop-color="#B57435" />
+                </linearGradient>
+              </defs>
+              <path id="morph-emblem-path" fill="url(#morphEmblemGrad)" />
+            </svg>
+            <span class="morph-emblem-label" id="morph-emblem-label">03/11 · Trái tim</span>
+          </button>
+          <p class="kicker">26/09/2026 → 10/12/2026 · Ban Robotics · Quốc Học Quy Nhơn</p>
+          <h1 class="hero-title">Từ hai chữ “VEXCODE VR” đến một ngày thường thật đẹp: 10/12</h1>
+          <p class="hero-sub">
+            An đọc lại hết chặng đường của hai đứa, không phải để kể công, mà để Quỳnh biết từng ngày, từng giờ và từng
+            tiểu tiết nhỏ xíu về Quỳnh, An đều nhớ kỹ trong lòng.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card reveal" style="--delay: 40ms;">
+            <span class="stat-num" data-count="29222">29.222</span>
+            <span class="stat-label">Tin nhắn hai đứa gửi nhau</span>
+            <span class="stat-meta">15.863 từ Quỳnh · 13.359 từ An</span>
+          </article>
+          <article class="stat-card stat-card--accent reveal" style="--delay: 100ms;">
+            <span class="stat-num" data-count="36">36</span>
+            <span class="stat-label">Ngày liên tiếp không sót ngày nào</span>
+            <span class="stat-meta">Chuỗi dài từ 30/10 đến 04/12</span>
+          </article>
+          <article class="stat-card reveal" style="--delay: 160ms;">
+            <span class="stat-num" data-count="1489">1.489</span>
+            <span class="stat-label">Tin nhắn kỷ lục ngày 06/11</span>
+            <span class="stat-meta">Đêm xác nhận “TRUE” bằng cái ôm</span>
+          </article>
+          <article class="stat-card reveal" style="--delay: 220ms;">
+            <span class="stat-num" data-count="2242">2.242</span>
+            <span class="stat-label">Tin nhắn từ 4h đến 6h sáng</span>
+            <span class="stat-meta">Gọi đại ca dậy &amp; đón nhau đi học</span>
+          </article>
+        </div>
+
+        <div class="data-art-grid">
+          <!-- 24-Hour Rhythm -->
+          <div class="card-surface reveal" style="--delay: 120ms;">
+            <div class="panel-head">
+              <div>
+                <h3>Nhịp tim 24 giờ của hai đứa</h3>
+                <p>Chạm vào từng cột giờ để xem khung giờ đó hai đứa hay làm gì.</p>
+              </div>
+              <span class="panel-badge">Đỉnh 20h · 3.004 tin</span>
+            </div>
+            <div class="rhythm-chart" id="rhythm-chart" role="group" aria-label="Biểu đồ 24 giờ nhắn tin"></div>
+            <div class="rhythm-axis" aria-hidden="true">
+              <span>00h</span>
+              <span>05h (gọi dậy)</span>
+              <span>12h (tan học)</span>
+              <span>20h (đỉnh)</span>
+              <span>23h</span>
+            </div>
+            <div class="data-readout" id="rhythm-readout" aria-live="polite">
+              <strong>20:00 – 20:59</strong>
+              <span>3.004 tin nhắn · Giờ tan học thêm, đi dạo hẻm Ngô Mây và nhắn nhau không muốn dứt.</span>
+            </div>
+          </div>
+
+          <!-- 36-Day Streak Heatmap -->
+          <div class="card-surface reveal" style="--delay: 180ms;">
+            <div class="panel-head">
+              <div>
+                <h3>Chuỗi 36 ngày liên tiếp</h3>
+                <p>Từ đêm đố “xa tận chân trời” (30/10) đến tận hôm qua (04/12).</p>
+              </div>
+              <span class="panel-badge">45 ngày tổng cộng</span>
+            </div>
+            <div class="streak-grid" id="streak-grid" role="group" aria-label="Lưới 36 ngày nhắn tin liên tiếp"></div>
+            <div class="streak-legend">
+              <span>Bấm vào một ô ngày để xem lại</span>
+              <span class="legend-swatches" aria-hidden="true">
+                <span style="background:#F5E6CD"></span>
+                <span style="background:#EED0A7"></span>
+                <span style="background:#E4B27D"></span>
+                <span style="background:#D97B5E"></span>
+                <span style="background:#BC5E42"></span>
+              </span>
+            </div>
+            <div class="data-readout" id="streak-readout" aria-live="polite">
+              <strong>03/11 · 1.050 tin</strong>
+              <span>Ngày chính thức tìm hiểu: “sáng h Quỳnh cứ spam vs b Quỳnh là hnay trời đẹp:)”.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: INTERACTIVE TIMELINE (18 MILESTONES) -->
+    <section class="chapter" id="sec-timeline" aria-label="Mọi mốc thời gian đáng nhớ">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">02/08/2026 → 10/12/2026 · 18 dấu mốc thật</p>
+          <h2>Mọi mốc thời gian An cất giữ về Quỳnh</h2>
+          <p class="section-lead">
+            Để chứng minh con bò không bao giờ quên ngày 03/11 hay bất kỳ ngày nào có Quỳnh, Quỳnh cứ bấm “Xem tin nhắn gốc” ở
+            từng mốc để mở lại đúng những dòng hai đứa từng nhắn hôm đó nhé.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Lọc giai đoạn">
+          <button type="button" class="filter-pill is-active" data-filter="all">Tất cả (18)</button>
+          <button type="button" class="filter-pill" data-filter="origin">Khởi nguồn Ban Ro</button>
+          <button type="button" class="filter-pill" data-filter="spark">Rung động &amp; 03/11</button>
+          <button type="button" class="filter-pill" data-filter="closer">Gần nhau hơn</button>
+          <button type="button" class="filter-pill" data-filter="love">Thương thật nhiều</button>
+        </div>
+
+        <div class="timeline-shell" id="timeline-shell">
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-spine-track"></div>
+            <div class="timeline-spine-fill" id="timeline-spine-fill"></div>
+          </div>
+          <div class="timeline-list" id="timeline-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: MUJI NOTEBOOK DOSSIER OF SMALL DETAILS -->
+    <section class="chapter" id="sec-dossier" aria-label="Cuốn sổ tay tiểu tiết về Khánh Quỳnh">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">24/11 · 16:37 · “Ai An đặc biệt quan tâm thì An sẽ để ý mấy cái bé xíu”</p>
+          <h2>Cuốn sổ tay tiểu tiết về Khánh Quỳnh</h2>
+          <p class="section-lead">
+            Hôm ở quán Một nơi, Quỳnh bất ngờ vì An nhận ra Quỳnh uống nước chỉ uống nửa ly. Thật ra còn nhiều điều nhỏ xíu
+            nữa về Quỳnh mà An lẳng lặng ghi nhớ từ rất lâu rồi.
+          </p>
+        </div>
+
+        <div class="notebook-shell reveal">
+          <div class="notebook-topbar">
+            <p class="epigraph">Sổ tay Muji 29k · Ghi chép riêng cho Quỳnh 12A1</p>
+            <div class="tab-bar" role="tablist" aria-label="Chuyên mục tiểu tiết">
+              <button type="button" class="tab-btn is-active" data-tab="likes">Quỳnh thích &amp; mê</button>
+              <button type="button" class="tab-btn" data-tab="details">Tiểu tiết An để ý</button>
+              <button type="button" class="tab-btn" data-tab="care">Chế độ chăm sóc</button>
+              <button type="button" class="tab-btn" data-tab="code">Ngôn ngữ hai đứa</button>
+            </div>
+          </div>
+          <div class="notebook-grid" id="notebook-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: PLAYGROUND (DARKROOM FILM & DAILY TASKS) -->
+    <section class="chapter" id="sec-play" aria-label="Góc kỷ niệm và daily task của hai đứa">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Những điều nhỏ chỉ hai đứa hiểu</p>
+          <h2>Cuộn phim 08/11 &amp; Daily Task của hai đứa</h2>
+          <p class="section-lead">
+            Phòng tối rửa tấm ảnh Locket vai kề vai ngày đầu cùng bảng daily task nhắc nhở nhau mỗi ngày, mọi thứ đều ở
+            đây.
+          </p>
+        </div>
+
+        <div class="play-bottom-grid">
+          <!-- Darkroom Polaroid -->
+          <article class="card-surface darkroom-box reveal">
+            <div class="panel-head" style="width: 100%; text-align: left;">
+              <div>
+                <h3>Phòng tối rửa ảnh màu phim</h3>
+                <p>Kéo thanh gạt hoặc bấm nút để tráng tấm ảnh Locket vai kề vai của hai đứa.</p>
+              </div>
+              <span class="panel-badge">Màu phim · 21/10</span>
+            </div>
+
+            <div class="polaroid-wrap">
+              <div class="washi-tape" aria-hidden="true"></div>
+              <div class="polaroid" id="polaroid">
+                <div class="polaroid-frame">
+                  <img src="assets/img/secret-photo.webp" alt="Bức ảnh Locket vai kề vai của Gia An và Khánh Quỳnh"
+                    class="polaroid-photo" id="polaroid-photo" loading="eager">
+                </div>
+                <div class="film-stamp">
+                  <span>LOCKET · 2026</span>
+                  <span id="develop-pct">100% ĐÃ RỬA</span>
+                </div>
+                <div class="polaroid-note">Một góc nhỏ dịu dàng dành riêng cho Quỳnh</div>
+              </div>
+            </div>
+
+            <div class="darkroom-controls">
+              <div class="range-row">
+                <label for="film-slider">Thuốc rửa</label>
+                <input type="range" id="film-slider" min="0" max="100" value="32"
+                  aria-label="Mức độ rửa ảnh màu phim">
+              </div>
+              <button type="button" class="btn btn--soft" id="btn-develop">Rửa ảnh màu phim (0% → 100%)</button>
+            </div>
+          </article>
+
+          <!-- Daily Tasks -->
+          <article class="card-surface reveal" style="--delay: 80ms;">
+            <div class="task-head">
+              <div>
+                <h3 style="margin:0 0 4px; font-family:var(--font-display); font-weight:500; font-size:21px;">Daily Task
+                  của hai đứa</h3>
+                <p style="margin:0; font-size:13px; color:var(--muted);">Chạm để tích hoàn thành, đừng để bị trừ cái ôm nào
+                  nha.</p>
+              </div>
+              <span class="hug-badge" id="hug-badge">Điểm ngoan: 0/4</span>
+            </div>
+
+            <div class="task-list" id="task-list">
+              <button type="button" class="task-item" data-task="0">
+                <span class="task-check" aria-hidden="true">✓</span>
+                <span class="task-body">
+                  <strong>Ăn sáng đầy đủ &amp; chụp ảnh nộp đại ca</strong>
+                  <small>Tối thiểu hộp sữa hoặc 2–3 cái bánh · Không nộp là -1 cái ôm (27/11).</small>
+                </span>
+              </button>
+              <button type="button" class="task-item" data-task="1">
+                <span class="task-check" aria-hidden="true">✓</span>
+                <span class="task-body">
+                  <strong>Nhắc Quỳnh uống thuốc thần kinh &amp; canxi</strong>
+                  <small>Sau ăn sáng và tối · Canxi nhớ uống trước 13:00 nha Quỳnh (29/11).</small>
+                </span>
+              </button>
+              <button type="button" class="task-item" data-task="2">
+                <span class="task-check" aria-hidden="true">✓</span>
+                <span class="task-body">
+                  <strong>Nhắc Quỳnh nhỏ mắt đều 4 cữ mỗi ngày</strong>
+                  <small>Sáng, trưa, chiều, tối để giữ đôi mắt thật êm không cộm bụi nữa.</small>
+                </span>
+              </button>
+              <button type="button" class="task-item" data-task="3">
+                <span class="task-check" aria-hidden="true">✓</span>
+                <span class="task-body">
+                  <strong>Chúc ngủ ngon kèm 🐄💗 · Không để Quỳnh nhắn cuối</strong>
+                  <small>Có buồn ngủ tới đâu cũng phải báo 1 tiếng rồi mới tắt máy (04/11).</small>
+                </span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: FOUR PERSONALIZED WISHES -->
+    <section class="chapter" id="sec-wishes" aria-label="Bốn điều An luôn mong cho Quỳnh">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Chạm vào từng thẻ để mở</p>
+          <h2>Bốn điều An luôn mong cho Quỳnh</h2>
+          <p class="section-lead">
+            Không phải lời chúc xã giao đâu, đây là bốn điều An thật sự cầu mong cho Quỳnh từ những ngày mình còn thức gọi
+            nhau lúc 4–5 giờ sáng.
+          </p>
+        </div>
+
+        <div class="card-surface wishes-shell reveal">
+          <div class="wish-progress" id="wish-progress">Đã mở 1/4 điều An mong</div>
+          <div class="wishes-grid">
+            <button type="button" class="wish-card is-selected is-read" data-wish="0">
+              <span class="wish-tag">Điều 01</span>
+              <strong>Bình an, khỏe mạnh &amp; đừng quên thuốc</strong>
+            </button>
+            <button type="button" class="wish-card" data-wish="1">
+              <span class="wish-tag">Điều 02</span>
+              <strong>Vững vàng qua năm cuối 12A1</strong>
+            </button>
+            <button type="button" class="wish-card" data-wish="2">
+              <span class="wish-tag">Điều 03</span>
+              <strong>Chạm tới ước mơ An toàn thực phẩm</strong>
+            </button>
+            <button type="button" class="wish-card" data-wish="3">
+              <span class="wish-tag">Điều 04</span>
+              <strong>Luôn là “1 ngoại lệ duy nhất” được cưng</strong>
+            </button>
+          </div>
+
+          <div class="wish-detail" id="wish-detail" aria-live="polite">
+            <small id="wish-detail-title">Điều 01 · Bình an, khỏe mạnh &amp; đừng quên thuốc</small>
+            <p id="wish-detail-body">
+              An nhớ Quỳnh hay bị đau đầu mỗi khi căng thẳng và dễ cảm sốt lúc giao mùa. An chỉ mong tâm trạng Quỳnh lúc nào
+              cũng nhẹ nhõm, ngủ đủ giấc, ăn uống đúng bữa và nhớ uống thuốc đều để bà ngoại, ba mẹ và An đều yên tâm.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 6: 10/12 FINALE & KEEPSAKE -->
+    <section class="chapter" id="sec-finale" aria-label="Ngày 10 tháng 12 và lời ngỏ chính thức">
+      <div class="wrap">
+        <div class="card-surface finale-sheet reveal">
+          <!-- Floral line-art & butterflies inspired by 20-10 interactive scene -->
+          <div class="finale-decor" aria-hidden="true">
+            <svg class="finale-floral finale-floral--left" viewBox="0 0 180 240" fill="none">
+              <path class="draw-stem" pathLength="1" d="M22 232 C42 184, 72 146, 86 92 C94 60, 108 38, 126 22" />
+              <path class="draw-stem" pathLength="1" style="--d:0.25s" d="M62 158 C88 148, 114 134, 134 114" />
+              <ellipse class="draw-leaf" style="--d:0.55s" cx="56" cy="176" rx="14" ry="7" transform="rotate(-32 56 176)" />
+              <ellipse class="draw-leaf" style="--d:0.75s" cx="102" cy="134" rx="13" ry="6.5" transform="rotate(24 102 134)" />
+              <g class="draw-bloom" style="--d:0.95s" transform="translate(126 22)">
+                <ellipse cx="0" cy="-10" rx="6" ry="11" />
+                <ellipse cx="9.5" cy="-3" rx="6" ry="11" transform="rotate(72)" />
+                <ellipse cx="6" cy="8" rx="6" ry="11" transform="rotate(144)" />
+                <ellipse cx="-6" cy="8" rx="6" ry="11" transform="rotate(216)" />
+                <ellipse cx="-9.5" cy="-3" rx="6" ry="11" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="4" fill="#DFA23A" />
+              </g>
+            </svg>
+            <svg class="finale-floral finale-floral--right" viewBox="0 0 180 240" fill="none">
+              <path class="draw-stem" pathLength="1" d="M22 232 C42 184, 72 146, 86 92 C94 60, 108 38, 126 22" />
+              <path class="draw-stem" pathLength="1" style="--d:0.25s" d="M62 158 C88 148, 114 134, 134 114" />
+              <ellipse class="draw-leaf" style="--d:0.55s" cx="56" cy="176" rx="14" ry="7" transform="rotate(-32 56 176)" />
+              <ellipse class="draw-leaf" style="--d:0.75s" cx="102" cy="134" rx="13" ry="6.5" transform="rotate(24 102 134)" />
+              <g class="draw-bloom" style="--d:0.95s" transform="translate(126 22)">
+                <ellipse cx="0" cy="-10" rx="6" ry="11" />
+                <ellipse cx="9.5" cy="-3" rx="6" ry="11" transform="rotate(72)" />
+                <ellipse cx="6" cy="8" rx="6" ry="11" transform="rotate(144)" />
+                <ellipse cx="-6" cy="8" rx="6" ry="11" transform="rotate(216)" />
+                <ellipse cx="-9.5" cy="-3" rx="6" ry="11" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="4" fill="#DFA23A" />
+              </g>
+            </svg>
+            <div class="butterfly-wrap butterfly-wrap--left">
+              <svg class="tiny-butterfly" viewBox="0 0 60 50" fill="none">
+                <g class="wing-pair">
+                  <path d="M30 24 C16 6, 2 10, 6 24 C9 33, 20 32, 30 27 Z" fill="#FCE8E0" stroke="#D97B5E" stroke-width="1.3" />
+                  <path d="M30 24 C44 6, 58 10, 54 24 C51 33, 40 32, 30 27 Z" fill="#FCE8E0" stroke="#D97B5E" stroke-width="1.3" />
+                  <path d="M30 27 C18 30, 12 40, 20 44 C26 46, 29 36, 30 29 Z" fill="#FDF2DA" stroke="#B57435" stroke-width="1.2" />
+                  <path d="M30 27 C42 30, 48 40, 40 44 C34 46, 31 36, 30 29 Z" fill="#FDF2DA" stroke="#B57435" stroke-width="1.2" />
+                </g>
+                <line x1="30" y1="16" x2="30" y2="38" stroke="#2C2119" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="butterfly-wrap butterfly-wrap--right">
+              <svg class="tiny-butterfly" viewBox="0 0 60 50" fill="none">
+                <g class="wing-pair">
+                  <path d="M30 24 C16 6, 2 10, 6 24 C9 33, 20 32, 30 27 Z" fill="#E5EFF4" stroke="#5A879C" stroke-width="1.3" />
+                  <path d="M30 24 C44 6, 58 10, 54 24 C51 33, 40 32, 30 27 Z" fill="#E5EFF4" stroke="#5A879C" stroke-width="1.3" />
+                  <path d="M30 27 C18 30, 12 40, 20 44 C26 46, 29 36, 30 29 Z" fill="#FDF2DA" stroke="#B57435" stroke-width="1.2" />
+                  <path d="M30 27 C42 30, 48 40, 40 44 C34 46, 31 36, 30 29 Z" fill="#FDF2DA" stroke="#B57435" stroke-width="1.2" />
+                </g>
+                <line x1="30" y1="16" x2="30" y2="38" stroke="#2C2119" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <div class="calendar-chip">
+            <div class="calendar-day"><small>Th.12</small><strong>10</strong></div>
+            <div class="calendar-meta">
+              <strong>03/11/2026 → 10/12/2026</strong>
+              <span>Một ngày thường thật đẹp, không trùng ngày lễ nào</span>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-bottom: 14px;">
+            <p class="kicker">Chốt lại phép tính hôm 01/12</p>
+            <h2>Ngày chúng ta không còn lẻ loi nữa</h2>
+          </div>
+
+          <div class="confession-letter">
+            <p>
+              Quỳnh ơi, hôm 01/12 lúc đi dạo về Quỳnh hỏi An có phải <strong>10/12</strong> không, lúc đó An vừa tim
+              đập thình thịch vừa chỉ dám gợi ý một phép tính đơn giản: <em>“ngày chúng ta lẻ loi hoặc là tạo thành một
+                số chẵn”</em>. An cố ý né hết những ngày lễ để chọn một ngày thường thật trọn vẹn cho riêng hai đứa.
+            </p>
+            <p>
+              Từ tin nhắn <em>“VEXCODE VR”</em> ngày 26/09, màn đố <em>“xa tận chân trời, gần ngay trước mắt”</em> đêm
+              30/10, ngày 03/11 hai đứa chính thức tìm hiểu nhau, cho đến cái ôm dưới mưa, chiếc ô nghiêng, ly nước uống
+              nửa chừng và cả những đêm Quỳnh nói <em>“siêu muốn chạy vào lòng ai đó”</em>, tất cả đều chứng minh câu nói
+              hôm 24/11 là thật: thời gian đã trả lời rồi.
+            </p>
+            <p>
+              An biết sau những vết xước cũ Quỳnh từng rất sợ đặt niềm tin trọn vẹn. An không dám hứa suông điều gì quá xa
+              vời, chỉ xin được dùng từng ngày ở bên Quỳnh để chứng minh: từ hôm nay trở đi, sẽ không còn ai phải chịu cảnh
+              “hong danh phận” nữa. An muốn được ôm Quỳnh thật lâu chứ không buông sau 2 giây như hôm 30/11, muốn được công
+              khai up bài với bài hát <strong>“Từ bao giờ”</strong> mà Quỳnh thích, và nếu Quỳnh gật đầu, có khi An sẽ được
+              thử cách xưng hô mới mà hai đứa từng bàn nữa nha.
+            </p>
+          </div>
+
+          <div class="signature">Gia An (Con bò của Quỳnh 🐄💗), ngày 10/12/2026</div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn--peach" id="btn-accept-true">TRUE 💗 · Đồng ý có danh phận nha An
+              An</button>
+            <button type="button" class="btn btn--soft" id="btn-tease">Còn phải xem thái độ con bò 😼</button>
+          </div>
+          <p class="tease-note" id="tease-note" role="status"></p>
+
+          <!-- Unlockable Keepsake Certificate -->
+          <div class="certificate-card" id="certificate-card" aria-live="polite">
+            <span class="cert-stamp">CHỨNG NHẬN CHÍNH THỨC · TRUE ✓</span>
+            <h3>Đằng này (Gia An 🐄) &amp; Đằng ấy (Khánh Quỳnh 🌽)</h3>
+            <p>
+              Xác lập danh phận vào ngày thường đẹp trời <strong>10/12/2026</strong> · Lưu giữ trọn vẹn 29.222 tin nhắn
+              khởi đầu và mọi ngày sau này.
+            </p>
+            <button type="button" class="btn btn--primary" id="btn-download-card">Tải thẻ kỷ niệm 10/12 (PNG)</button>
+          </div>
+
+          <!-- Quick Messenger Reply -->
+          <div class="btn-group" style="margin-top: 20px;">
+            <button type="button" class="btn btn--soft is-chosen"
+              data-reply="TRUE nha An An 💗🐄 Từ 10/12 hết cảnh hong danh phận rồi đó, chuẩn bị nhận cái ôm lâu hơn 2 giây đi nha.">
+              Chốt câu “TRUE nha”
+            </button>
+            <button type="button" class="btn btn--soft"
+              data-reply="Quỳnh đọc hết 18 mốc với cuốn sổ tay tiểu tiết của con bò rồi nè 🥹 Dễ thương vừa thôi, tối mình nói chuyện tiếp nha 💗🐄">
+              Nhắn kiểu mềm lòng
+            </button>
+            <button type="button" class="btn btn--soft"
+              data-reply="Con bò nhớ bài ghê ha 🙄 Thôi thì tạm duyệt cho qua môn, lát ra gặp Quỳnh nhận thưởng nhé 🫰🏻">
+              Nhắn kiểu đại ca 12A1
+            </button>
+          </div>
+
+          <div class="reply-box">
+            <small>Lời nhắn chuẩn bị gửi lại An trên Messenger</small>
+            <p id="final-msg">TRUE nha An An 💗🐄 Từ 10/12 hết cảnh hong danh phận rồi đó, chuẩn bị nhận cái ôm lâu hơn 2
+              giây đi nha.</p>
+          </div>
+
+          <div class="btn-group" style="margin-top: 14px;">
+            <button type="button" class="btn btn--primary" id="btn-copy">Sao chép lời nhắn gửi An</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+
+          <div class="footer-actions">
+            <button type="button" class="text-reset" id="btn-petals">Tung thêm cánh hoa</button>
+            <button type="button" class="text-reset" id="btn-replay">Đóng lại phong bì đầu</button>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <p style="margin:0;">Làm riêng cho Ngô Khánh Quỳnh (Bắp 🌽) · Từ Huỳnh Gia An (🐄) · Quốc Học Quy Nhơn, 10/12/2026</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Pager: Quay về & Tiếp tục -->
+  <nav class="scene-pager" id="scene-pager" aria-label="Chuyển giữa các phần">
+    <div class="pager-pill">
+      <button type="button" class="pager-btn" id="btn-prev-sec" disabled>← Quay về</button>
+      <span class="pager-indicator" id="pager-indicator">1 / 6 · Con số</span>
+      <button type="button" class="pager-btn pager-btn--next" id="btn-next-sec">Tiếp tục →</button>
+    </div>
+  </nav>
+
+  <!-- Floating Vinyl Turntable (left) -->
+  <button type="button" class="vinyl-widget" id="vinyl-widget" aria-label="Đĩa nhạc vinyl Hãy đến đây bên anh trong một chiều trời thu · bấm để bật hoặc tắt nhạc">
+    <div class="vinyl-disc-wrap">
+      <svg class="vinyl-record" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="#2C2119" stroke="#B57435" stroke-width="2" />
+        <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,251,242,0.14)" stroke-width="1" />
+        <circle cx="50" cy="50" r="27" fill="none" stroke="rgba(255,251,242,0.12)" stroke-width="1" />
+        <circle cx="50" cy="50" r="16" fill="#D97B5E" />
+        <circle cx="50" cy="50" r="4.5" fill="#FAF4E8" />
+      </svg>
+      <svg class="vinyl-needle" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="32" cy="8" r="4" fill="#B57435" />
+        <path d="M32 8 L18 24 L13 27" stroke="#705F50" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="vinyl-note n1" aria-hidden="true">♪</span>
+      <span class="vinyl-note n2" aria-hidden="true">♫</span>
+    </div>
+    <span class="vinyl-caption" id="vinyl-caption">Hãy đến đây bên anh trong một chiều trời thu · Đang chờ</span>
+  </button>
+
+  <!-- Interactive Robotics Companion Bot (right, inspired by Tiny eyes) -->
+  <aside class="companion-wrap" id="companion-wrap" aria-label="Bé robot Kon Pò đồng hành">
+    <div class="bot-bubble" id="bot-bubble" role="status">Chạm vào An để nghe điều nhỏ xíu nè 🐄</div>
+    <button type="button" class="companion-bot" id="companion-bot" aria-label="Chạm vào robot Kon Pò để tương tác">
+      <div class="bot-ears" aria-hidden="true">
+        <span class="bot-ear"></span>
+        <span class="bot-ear"></span>
+      </div>
+      <div class="bot-face" id="bot-face">
+        <div class="bot-eyes">
+          <div class="bot-eye-slot">
+            <div class="bot-eye" id="bot-eye-l"><span class="bot-pupil"></span></div>
+            <svg class="bot-arc" viewBox="0 0 40 20" fill="none"><path d="M4 16 Q20 2 36 16" stroke="#2C2119" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="bot-eye-slot">
+            <div class="bot-eye" id="bot-eye-r"><span class="bot-pupil"></span></div>
+            <svg class="bot-arc" viewBox="0 0 40 20" fill="none"><path d="M4 16 Q20 2 36 16" stroke="#2C2119" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="bot-cheeks" aria-hidden="true"><span>///</span><span>///</span></div>
+        <div class="bot-mouth" aria-hidden="true"></div>
+      </div>
+      <span class="bot-tag">Kon Pò · Ro</span>
+    </button>
+  </aside>
+</body>
+
+</html>
