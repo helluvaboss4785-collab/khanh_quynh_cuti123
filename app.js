@@ -154,7 +154,7 @@
       category: 'origin',
       highlight: false,
       tag: 'Sáng mưa ăn súp',
-      title: 'Vòng quay liêm chính & địa chỉ 85/44 Hoàng Văn Thụ',
+      title: 'Địa chỉ 85/44 Hoàng Văn Thụ',
       summary: 'Quỳnh quay “vòng quay quyết định số phận” chứng minh vận hành liêm chính, bắt con bò ra đầu hẻm cạnh Phú Tài để sáng mưa đi ăn súp đối diện chùa Minh Tịnh.',
       messages: [
         { s: 'Q', t: '26/10 · 21:50', text: 'Chị vận hành liêm chính / Ko phải nhà cái / Ý trời / Bò ra đi bé' },
@@ -306,7 +306,7 @@
       category: 'closer',
       highlight: false,
       tag: 'Quà 19/11 & Meet',
-      title: 'Ra biển chữa lành, hộp quà 19/11 & chiếc Google Meet đầu tiên',
+      title: 'Hộp quà 19/11 & chiếc Google Meet đầu tiên',
       summary: 'Quỳnh quan sát 1 tuần để tặng squishy, huy hiệu đoàn và con bò. Chiều mưa 21/11 An chạy lại kiểm tra tay áo ướt rồi được nhận cái ôm từ đằng trước đầu tiên.',
       messages: [
         { s: 'Q', t: '19/11 · 19:15', text: 'E là ng đầu tiên đc chị des cái mặt đầu á 💔' },
@@ -403,11 +403,6 @@
         body: 'An nhớ xuống xe phải gạt gác chân liền để Quỳnh khỏi đập đầu gối, đi đường tránh Nguyễn Thái Học – Tây Sơn kẻo họ hàng hay sếp lớn nhìn thấy.'
       },
       {
-        badge: 'Gia đình · 20/11',
-        title: 'Số đuôi SĐT & tình thương của ba mẹ',
-        body: 'Mẹ Quỳnh dạy học sinh nhật đúng 20/11, ba là kỹ sư an toàn hay ngồi quán cà phê sáng ngắm mẹ đi dạy. Em trai lớp 5 sinh ngày 09/12 và Quỳnh rất thương bà ngoại.'
-      },
-      {
         badge: 'Đáng yêu · 23/11',
         title: 'Những pha “lag CPU” rất Khánh Quỳnh',
         body: 'Đau chân phải nhưng tưởng dán nhầm chân trái, mua bánh tráng trộn Nguyễn Lữ rẽ nhầm Nguyễn Nhạc, còn thích ngồi sau xe bóp cục mochi 68kg của An.'
@@ -489,7 +484,7 @@
       body: 'Năm cuối cấp nhiều áp lực đề thi, ĐGNL lẫn việc lớp việc ban. Bất cứ khi nào mệt hay cần làm gấp Canva, slide, cắt giấy, Quỳnh cứ quăng qua cho con bò đa năng này nhé, lúc nào An cũng ưu tiên Quỳnh đầu tiên.'
     },
     {
-      title: 'Điều 03 · Chạm tới ước mơ An toàn thực phẩm',
+      title: 'Điều 03 · Chạm tới ước mơ',
       body: 'Từ ước mơ bác sĩ ngày trước tới định hướng An toàn thực phẩm và dự định du học sau đại học, An tin sự thông minh và trách nhiệm của Quỳnh sẽ đưa Quỳnh tới đúng nơi Quỳnh mong muốn, miễn là luôn giữ sức khỏe trước đã.'
     },
     {
@@ -559,10 +554,6 @@
   const certificateCard = document.getElementById('certificate-card');
   const btnDownloadCard = document.getElementById('btn-download-card');
 
-  const replyButtons = Array.from(document.querySelectorAll('[data-reply]'));
-  const finalMsg = document.getElementById('final-msg');
-  const btnCopy = document.getElementById('btn-copy');
-  const copyStatus = document.getElementById('copy-status');
   const btnPetals = document.getElementById('btn-petals');
   const btnReplay = document.getElementById('btn-replay');
 
@@ -1369,11 +1360,44 @@
     sec.querySelectorAll('[data-count]').forEach(animateCount);
   }
 
+  const MORPH_VECTORS = [
+    { x: 42, y: -58, sx: 0.72, sy: 1.18, rot: -3.5 },
+    { x: 108, y: 16, sx: 0.64, sy: 1.2, rot: 6.5 },
+    { x: -108, y: 22, sx: 1.2, sy: 0.68, rot: -6.5 },
+    { x: 88, y: 68, sx: 0.7, sy: 1.16, rot: 5 },
+    { x: -88, y: 64, sx: 1.16, sy: 0.72, rot: -5 },
+    { x: 0, y: 88, sx: 0.76, sy: 1.22, rot: 3 }
+  ];
+
+  function morphSectionObjects(sec, dir = 1) {
+    if (!sec || prefersReducedMotion) return;
+    const targets = Array.from(sec.querySelectorAll('.reveal, .tl-item:not(.is-hidden)'));
+    if (!targets.length) return;
+
+    targets.forEach((el) => el.classList.remove('is-morph-enter'));
+    // Force reflow so switching back and forth replays the morph-in animation every time
+    void sec.offsetWidth;
+
+    const sign = dir < 0 ? -1 : 1;
+    targets.forEach((el, idx) => {
+      const v = MORPH_VECTORS[idx % MORPH_VECTORS.length];
+      const delay = Math.min(idx * 65, 480);
+      el.style.setProperty('--morph-x', `${v.x * sign}vw`);
+      el.style.setProperty('--morph-y', `${v.y}vh`);
+      el.style.setProperty('--morph-sx', String(v.sx));
+      el.style.setProperty('--morph-sy', String(v.sy));
+      el.style.setProperty('--morph-rot', `${v.rot * sign}deg`);
+      el.style.setProperty('--morph-delay', `${delay}ms`);
+      el.classList.add('is-morph-enter');
+    });
+  }
+
   function goToSection(nextIdx, instant = false) {
     if (nextIdx < 0 || nextIdx >= sections.length) return;
     const prevIdx = currentSecIdx;
     const prevSec = sections[prevIdx];
     const nextSec = sections[nextIdx];
+    const dir = nextIdx >= prevIdx ? 1 : -1;
 
     sections.forEach((s) => s.classList.remove('is-current', 'is-exit-left', 'is-exit-right'));
 
@@ -1381,13 +1405,14 @@
       prevSec.classList.add(nextIdx > prevIdx ? 'is-exit-left' : 'is-exit-right');
       setTimeout(() => {
         prevSec.classList.remove('is-exit-left', 'is-exit-right');
-      }, 600);
+      }, 420);
     }
 
     currentSecIdx = nextIdx;
     nextSec.classList.add('is-current');
     nextSec.scrollTop = 0;
     revealSectionContent(nextSec);
+    morphSectionObjects(nextSec, dir);
 
     // Update bottom pager
     if (btnPrevSec) btnPrevSec.disabled = currentSecIdx <= 0;
@@ -1537,7 +1562,6 @@
           <span class="tl-tag">${m.tag}</span>
         </div>
         <h3 class="tl-title">${m.title}</h3>
-        <p class="tl-summary">${m.summary}</p>
         <button type="button" class="tl-toggle" aria-expanded="false">Xem tin nhắn gốc ↓</button>
         <div class="tl-drawer">${msgsHtml}</div>
       `;
@@ -1724,103 +1748,235 @@
     });
   }
 
-  function downloadKeepsakePNG() {
+  async function downloadKeepsakePNG() {
+    if (document.fonts && document.fonts.ready) {
+      try {
+        await Promise.all([
+          document.fonts.load('600 96px "Newsreader"'),
+          document.fonts.load('italic 600 96px "Newsreader"'),
+          document.fonts.load('600 32px "Newsreader"'),
+          document.fonts.load('500 20px "Be Vietnam Pro"'),
+          document.fonts.load('600 23px "Be Vietnam Pro"'),
+          document.fonts.load('700 22px "JetBrains Mono"'),
+          document.fonts.load('700 34px "Dancing Script"')
+        ]);
+        await document.fonts.ready;
+      } catch (e) {
+        // Proceed with loaded fonts if any individual font fails
+      }
+    }
+
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
     canvas.height = 1350;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Warm cream background
-    ctx.fillStyle = '#FAF4E8';
+    const FONT_SERIF = '"Newsreader", "Times New Roman", serif';
+    const FONT_SANS = '"Be Vietnam Pro", "Segoe UI", system-ui, sans-serif';
+    const FONT_MONO = '"JetBrains Mono", Consolas, monospace';
+    const FONT_SCRIPT = '"Dancing Script", "Newsreader", cursive';
+
+    const drawCenteredFit = (text, x, y, maxWidth, fontSpec, color) => {
+      const normalized = text.normalize('NFC');
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.font = fontSpec;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(normalized, x, y, maxWidth);
+      ctx.restore();
+    };
+
+    // 1. Warm parchment gradient background
+    const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
+    bgGrad.addColorStop(0, '#FBF6EC');
+    bgGrad.addColorStop(0.5, '#F7EFE1');
+    bgGrad.addColorStop(1, '#F3E7D4');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, 1080, 1350);
 
-    // Subtle soft glow circles
-    const g1 = ctx.createRadialGradient(200, 220, 20, 200, 220, 420);
-    g1.addColorStop(0, 'rgba(248, 216, 194, 0.72)');
+    // Soft ambient radial glows
+    const g1 = ctx.createRadialGradient(180, 180, 20, 180, 180, 460);
+    g1.addColorStop(0, 'rgba(246, 206, 178, 0.55)');
     g1.addColorStop(1, 'rgba(250, 244, 232, 0)');
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, 1080, 1350);
 
-    const g2 = ctx.createRadialGradient(880, 1120, 20, 880, 1120, 460);
-    g2.addColorStop(0, 'rgba(239, 224, 199, 0.8)');
+    const g2 = ctx.createRadialGradient(900, 1170, 20, 900, 1170, 500);
+    g2.addColorStop(0, 'rgba(226, 204, 174, 0.55)');
     g2.addColorStop(1, 'rgba(250, 244, 232, 0)');
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, 1080, 1350);
 
-    // Inner parchment card
-    ctx.fillStyle = '#FFFBF2';
-    ctx.strokeStyle = 'rgba(181, 116, 53, 0.45)';
-    ctx.lineWidth = 4;
+    // Subtle cotton-paper grain dots
+    ctx.save();
+    ctx.fillStyle = 'rgba(130, 95, 60, 0.035)';
+    for (let gx = 24; gx < 1080; gx += 28) {
+      for (let gy = 24; gy < 1350; gy += 28) {
+        if ((gx * 13 + gy * 7) % 5 === 0) {
+          ctx.fillRect(gx, gy, 2, 2);
+        }
+      }
+    }
+    ctx.restore();
+
+    // 2. Main elevated stationery card
+    ctx.save();
+    ctx.shadowColor = 'rgba(88, 58, 30, 0.12)';
+    ctx.shadowBlur = 40;
+    ctx.shadowOffsetY = 14;
+    ctx.fillStyle = '#FFFDF8';
     ctx.beginPath();
-    ctx.roundRect(70, 90, 940, 1170, 36);
+    ctx.roundRect(64, 64, 952, 1222, 34);
     ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(181, 116, 53, 0.30)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(64, 64, 952, 1222, 34);
     ctx.stroke();
 
     // Inner dashed stationery frame
     ctx.save();
-    ctx.setLineDash([12, 10]);
-    ctx.strokeStyle = 'rgba(217, 123, 94, 0.48)';
-    ctx.lineWidth = 2.5;
+    ctx.setLineDash([9, 8]);
+    ctx.strokeStyle = 'rgba(188, 94, 66, 0.32)';
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.roundRect(96, 116, 888, 1118, 26);
+    ctx.roundRect(88, 88, 904, 1174, 24);
     ctx.stroke();
     ctx.restore();
 
-    // Stamp badge
-    ctx.fillStyle = '#5D8266';
-    ctx.beginPath();
-    ctx.roundRect(350, 170, 380, 54, 27);
-    ctx.fill();
-    ctx.fillStyle = '#FFFBF2';
-    ctx.font = '700 22px monospace';
+    // Corner botanical / geometric accents
+    const corners = [
+      [112, 112],
+      [968, 112],
+      [112, 1238],
+      [968, 1238]
+    ];
+    ctx.save();
+    ctx.fillStyle = 'rgba(188, 94, 66, 0.45)';
+    ctx.font = `600 16px ${FONT_SERIF}`;
     ctx.textAlign = 'center';
-    ctx.fillText('CHỨNG NHẬN · TRUE ✓', 540, 205);
+    ctx.textBaseline = 'middle';
+    corners.forEach(([cx, cy]) => ctx.fillText('✦', cx, cy));
+    ctx.restore();
 
-    // Date Display
-    ctx.fillStyle = '#BC5E42';
-    ctx.font = 'italic 600 94px Georgia, serif';
-    ctx.fillText('10 · 12 · 2026', 540, 375);
-
-    ctx.fillStyle = '#705F50';
-    ctx.font = '600 26px sans-serif';
-    ctx.fillText('“Ngày chúng ta lẻ loi hoặc là tạo thành một số chẵn”', 540, 440);
-
-    // Divider line
-    ctx.strokeStyle = 'rgba(181, 116, 53, 0.35)';
-    ctx.lineWidth = 2;
+    // 3. Top Stamp Pill & Eyebrow
+    ctx.save();
+    ctx.fillStyle = '#54785C';
     ctx.beginPath();
-    ctx.moveTo(220, 500);
-    ctx.lineTo(860, 500);
-    ctx.stroke();
-
-    // Names
-    ctx.fillStyle = '#2C2119';
-    ctx.font = '600 44px Georgia, serif';
-    ctx.fillText('Đằng này: Huỳnh Gia An 🐄', 540, 595);
-    ctx.fillText('Đằng ấy: Ngô Khánh Quỳnh 🌽', 540, 665);
-
-    // Stats Box
-    ctx.fillStyle = '#F2E7D3';
-    ctx.beginPath();
-    ctx.roundRect(150, 745, 780, 240, 24);
+    ctx.roundRect(330, 126, 420, 48, 24);
     ctx.fill();
+    ctx.restore();
 
-    ctx.fillStyle = '#8F5620';
-    ctx.font = '700 28px monospace';
-    ctx.fillText('26/09 (VEXCODE VR)  →  03/11  →  10/12', 540, 815);
-    ctx.fillStyle = '#2C2119';
-    ctx.font = '600 26px sans-serif';
-    ctx.fillText('29.222 tin nhắn · 36 ngày liên tiếp không nghỉ', 540, 875);
-    ctx.fillText('Nhạc nền: “Hãy đến đây bên anh trong một chiều trời thu” · Hết cảnh hong danh phận', 540, 930);
+    drawCenteredFit('CHỨNG NHẬN CHÍNH THỨC · TRUE ✓', 540, 157, 390, `700 17px ${FONT_MONO}`, '#FFFDF8');
+    drawCenteredFit('LƯU TRỮ KỶ NIỆM · QUỐC HỌC QUY NHƠN', 540, 206, 760, `600 15px ${FONT_MONO}`, '#9B7B5B');
 
-    // Footer Note
-    ctx.fillStyle = '#705F50';
-    ctx.font = 'italic 30px Georgia, serif';
-    ctx.fillText('Giữ lại một ngày thường thật đẹp của hai đứa', 540, 1085);
-    ctx.fillStyle = '#8F5620';
-    ctx.font = '700 26px sans-serif';
-    ctx.fillText('Quốc Học Quy Nhơn · 🐄💗 · 💗🐄', 540, 1155);
+    // 4. Hero Date & Quote
+    drawCenteredFit('10 · 12 · 2026', 540, 318, 820, `italic 600 96px ${FONT_SERIF}`, '#BC5E42');
+    drawCenteredFit('“Ngày chúng ta lẻ loi hoặc là tạo thành một số chẵn”', 540, 376, 820, `italic 400 26px ${FONT_SERIF}`, '#6E5B4B');
+
+    // Ornamental divider with heart
+    ctx.save();
+    ctx.strokeStyle = 'rgba(181, 116, 53, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(190, 424);
+    ctx.lineTo(492, 424);
+    ctx.moveTo(588, 424);
+    ctx.lineTo(890, 424);
+    ctx.stroke();
+    ctx.restore();
+    drawCenteredFit('♡', 540, 431, 40, `600 22px ${FONT_SERIF}`, '#BC5E42');
+
+    // 5. Two side-by-side Nameplates
+    const drawNameplate = (x, y, w, h, eyebrow, name, sub) => {
+      ctx.save();
+      ctx.fillStyle = '#FAF3E6';
+      ctx.strokeStyle = 'rgba(181, 116, 53, 0.24)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 22);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      const cx = x + w / 2;
+      drawCenteredFit(eyebrow, cx, y + 44, w - 36, `700 14px ${FONT_MONO}`, '#96612D');
+      drawCenteredFit(name, cx, y + 96, w - 36, `600 32px ${FONT_SERIF}`, '#2C2119');
+      drawCenteredFit(sub, cx, y + 138, w - 36, `500 17px ${FONT_SANS}`, '#6E5B4B');
+    };
+
+    drawNameplate(134, 466, 386, 174, 'ĐẰNG NÀY', 'Huỳnh Gia An', 'Con bò của Quỳnh 🐄');
+    drawNameplate(560, 466, 386, 174, 'ĐẰNG ẤY', 'Ngô Khánh Quỳnh', 'Bắp nhỏ · Ngoại lệ duy nhất 🌽');
+
+    // Connecting heart badge between the two nameplates
+    ctx.save();
+    ctx.fillStyle = '#FFFDF8';
+    ctx.strokeStyle = 'rgba(188, 94, 66, 0.35)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(540, 553, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    drawCenteredFit('💗', 540, 561, 36, `400 20px ${FONT_SANS}`, '#BC5E42');
+
+    // 6. Journey & Stats Summary Box
+    ctx.save();
+    ctx.fillStyle = '#F4E8D5';
+    ctx.strokeStyle = 'rgba(181, 116, 53, 0.24)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(134, 680, 812, 326, 24);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    drawCenteredFit('26/09 (VEXCODE VR)  →  03/11  →  10/12', 540, 740, 740, `700 23px ${FONT_MONO}`, '#8F5620');
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(181, 116, 53, 0.22)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(190, 772);
+    ctx.lineTo(890, 772);
+    ctx.stroke();
+    ctx.restore();
+
+    drawCenteredFit('29.222 tin nhắn  ·  36 ngày liên tiếp không nghỉ', 540, 826, 740, `600 23px ${FONT_SANS}`, '#2C2119');
+    drawCenteredFit('Nhạc nền: “Hãy đến đây bên anh trong một chiều trời thu”', 540, 882, 740, `500 20px ${FONT_SANS}`, '#5C4B3C');
+    drawCenteredFit('Trạng thái: Hết cảnh hong danh phận · TRUE ✓', 540, 926, 740, `600 20px ${FONT_SANS}`, '#54785C');
+    drawCenteredFit('Từ hai chữ VEXCODE VR khô khan đến cái gật đầu ngày 10/12', 540, 976, 740, `italic 400 19px ${FONT_SERIF}`, '#7A6655');
+
+    // 7. Handwritten Footer & Keepsake Seal
+    drawCenteredFit('Giữ lại một ngày thường thật đẹp của hai đứa', 540, 1086, 800, `700 38px ${FONT_SCRIPT}`, '#6A5342');
+    drawCenteredFit('Quốc Học Quy Nhơn  ·  10/12/2026  ·  🐄 💗 🌽', 540, 1158, 760, `600 20px ${FONT_SANS}`, '#8F5620');
+
+    // Decorative circular wax/ink seal on bottom right
+    ctx.save();
+    ctx.translate(888, 1152);
+    ctx.rotate(-0.22);
+    ctx.strokeStyle = 'rgba(188, 94, 66, 0.48)';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 50, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 42, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(188, 94, 66, 0.65)';
+    ctx.textAlign = 'center';
+    ctx.font = `700 13px ${FONT_MONO}`;
+    ctx.fillText('TRUE ✓', 0, -4);
+    ctx.font = `600 12px ${FONT_MONO}`;
+    ctx.fillText('10·12·26', 0, 14);
+    ctx.restore();
 
     const link = document.createElement('a');
     link.download = 'an-gui-quynh-10-12.png';
@@ -1830,31 +1986,6 @@
 
   if (btnDownloadCard) {
     btnDownloadCard.addEventListener('click', downloadKeepsakePNG);
-  }
-
-  replyButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      replyButtons.forEach((b) => b.classList.toggle('is-chosen', b === btn));
-      finalMsg.textContent = btn.dataset.reply || '';
-      copyStatus.textContent = '';
-    });
-  });
-
-  if (btnCopy) {
-    btnCopy.addEventListener('click', async () => {
-      const text = finalMsg.textContent || '';
-      try {
-        await navigator.clipboard.writeText(text);
-        copyStatus.textContent = 'Đã sao chép lời nhắn ✓ Quỳnh chỉ cần dán gửi cho An thôi.';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(finalMsg);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        copyStatus.textContent = 'Quỳnh bấm Ctrl+C (hoặc giữ để sao chép) đoạn lời nhắn ở trên nhé.';
-      }
-    });
   }
 
   if (btnPetals) {
@@ -2089,7 +2220,7 @@
      ========================================================= */
   function initMemoryAlbum() {
     const grid = document.getElementById('memory-grid');
-    const videoEl = document.getElementById('memory-video');
+    const videosGrid = document.getElementById('memory-videos-grid');
     const lightbox = document.getElementById('memory-lightbox');
     const backdrop = document.getElementById('lightbox-backdrop');
     const btnClose = document.getElementById('lightbox-close');
@@ -2101,18 +2232,54 @@
     const btnUsePolaroid = document.getElementById('lightbox-use-polaroid');
 
     const MEMORIES = [
-      { src: 'assets/memories/vai-ke-vai-1.jpg', caption: 'Vai kề vai · Tấm ảnh Locket quen thuộc của hai đứa' },
-      { src: 'assets/memories/vai-ke-vai-2.jpg', caption: 'Cùng nhau · Giơ tay chữ V nè' },
-      { src: 'assets/memories/chi-em-than-thiet.jpg', caption: '“Chị em thân thiết” · Bắn tim Locket' },
-      { src: 'assets/memories/chung-nhan-scip.jpg', caption: 'SCIP Hoa Phượng Đỏ 2026 · Hai tấm bằng cạnh nhau' },
-      { src: 'assets/memories/meet-chong-cam.jpg', caption: 'Google Meet · Quỳnh chống cằm nghe An kể chuyện' },
-      { src: 'assets/memories/meet-hai-nguoi.jpg', caption: 'Phòng họp 2 người · Khánh Quỳnh & Huỳnh Gia An' },
-      { src: 'assets/memories/call-cuoi-mim.jpg', caption: 'Gọi video · Nụ cười hiền qua màn hình' },
-      { src: 'assets/memories/photobooth-sao.jpg', caption: 'Photobooth bầu trời sao · Chỉ má xinh' },
-      { src: 'assets/memories/selfie-ao-trang.jpg', caption: 'Áo trắng & má lúm · Nắng trong lớp' },
-      { src: 'assets/memories/selfie-can-mat.jpg', caption: 'Góc cận siêu đáng yêu · Má lúm đồng tiền' },
-      { src: 'assets/memories/selfie-buoi-toi.jpg', caption: 'Buổi tối đi dạo · Cười tươi cùng An' }
+      { src: 'assets/memories/vai-ke-vai-1.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/vai-ke-vai-2.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/chi-em-than-thiet.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/chung-nhan-scip.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/meet-chong-cam.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/meet-hai-nguoi.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/call-cuoi-mim.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/photobooth-sao.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/selfie-ao-trang.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/selfie-can-mat.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      { src: 'assets/memories/selfie-buoi-toi.jpg', caption: 'Album của Quỳnh 🐄💗' },
+      ...Array.from({ length: 23 }, (_, i) => {
+        const num = String(i + 12).padStart(2, '0');
+        return {
+          src: `assets/memories/khanh-quynh/kq-photo-${num}.jpg`,
+          caption: 'Album của Quỳnh 🐄💗'
+        };
+      })
     ];
+
+    const MEMORY_VIDEOS = [
+      { src: 'assets/memories/ky-niem.mp4', label: 'Video 1', caption: 'Thước phim nhỏ của hai đứa 🎞️' },
+      { src: 'assets/memories/khanh-quynh/kq-video-01.mp4', label: 'Video 2', caption: 'Khoảnh khắc nhỏ của Quỳnh · 02 🎞️' },
+      { src: 'assets/memories/khanh-quynh/kq-video-02.mp4', label: 'Video 3', caption: 'Khoảnh khắc nhỏ của Quỳnh · 03 🎞️' },
+      { src: 'assets/memories/khanh-quynh/kq-video-04.mp4', label: 'Video 4', caption: 'Khoảnh khắc nhỏ của Quỳnh · 04 🎞️' },
+      { src: 'assets/memories/khanh-quynh/kq-video-05.mp4', label: 'Video 5', caption: 'Khoảnh khắc nhỏ của Quỳnh · 05 🎞️' }
+    ];
+
+    const videoEls = [];
+    if (videosGrid) {
+      videosGrid.innerHTML = '';
+      MEMORY_VIDEOS.forEach((v, idx) => {
+        const card = document.createElement('div');
+        card.className = 'memory-video-card';
+        card.innerHTML = `
+          <div class="memory-video-frame">
+            <video class="memory-video" src="${v.src}" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="memory-video-meta">
+            <span class="memory-tag">VIDEO ${idx + 1} / ${MEMORY_VIDEOS.length} · KỶ NIỆM</span>
+            <p>${v.caption}</p>
+          </div>
+        `;
+        const vid = card.querySelector('video');
+        if (vid) videoEls.push(vid);
+        videosGrid.appendChild(card);
+      });
+    }
 
     let activeIdx = 0;
     let musicWasPlayingBeforeVideo = false;
@@ -2177,21 +2344,28 @@
       else if (e.key === 'ArrowRight') openLightbox(activeIdx + 1);
     });
 
-    if (videoEl && bgMusic) {
-      videoEl.addEventListener('play', () => {
-        if (!bgMusic.paused) {
-          musicWasPlayingBeforeVideo = true;
-          bgMusic.pause();
-        }
-      });
+    if (videoEls.length) {
       const maybeResumeMusic = () => {
-        if (musicWasPlayingBeforeVideo) {
+        const anyPlaying = videoEls.some((v) => !v.paused && !v.ended);
+        if (!anyPlaying && musicWasPlayingBeforeVideo && bgMusic) {
           musicWasPlayingBeforeVideo = false;
           startMusic();
         }
       };
-      videoEl.addEventListener('pause', maybeResumeMusic);
-      videoEl.addEventListener('ended', maybeResumeMusic);
+
+      videoEls.forEach((vid) => {
+        vid.addEventListener('play', () => {
+          videoEls.forEach((other) => {
+            if (other !== vid && !other.paused) other.pause();
+          });
+          if (bgMusic && !bgMusic.paused) {
+            musicWasPlayingBeforeVideo = true;
+            bgMusic.pause();
+          }
+        });
+        vid.addEventListener('pause', maybeResumeMusic);
+        vid.addEventListener('ended', maybeResumeMusic);
+      });
     }
   }
 
