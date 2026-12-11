@@ -1506,10 +1506,10 @@ input:focus-visible {
   color: var(--caramel-deep);
 }
 
-/* 36-Day Streak Heatmap */
+/* 44-Day Streak Heatmap */
 .streak-grid {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(11, minmax(0, 1fr));
   gap: 6px;
   padding: 12px;
   border-radius: var(--radius-inner);
@@ -1521,7 +1521,7 @@ input:focus-visible {
   appearance: none;
   border: 1px solid rgba(94, 68, 43, 0.12);
   border-radius: 9px;
-  aspect-ratio: 1;
+  height: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2472,7 +2472,7 @@ input:focus-visible {
 }
 
 /* =========================================================
-   CHAPTER 6: 10/12 FINALE & KEEPSAKE CERTIFICATE
+   CHAPTER 6: 12/12 FINALE & KEEPSAKE CERTIFICATE
    ========================================================= */
 .finale-sheet {
   max-width: 760px;
@@ -2800,6 +2800,10 @@ input:focus-visible {
   }
   .streak-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .streak-cell {
+    height: auto;
+    aspect-ratio: 1;
   }
   .hud-sub {
     display: none;

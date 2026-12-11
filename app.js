@@ -2,33 +2,33 @@
   'use strict';
 
   /* =========================================================
-     1. VERIFIED CHAT DATA (29,222 MESSAGES · 26/09 → 04/12)
+     1. VERIFIED CHAT DATA (33,252 MESSAGES · 26/09 → 12/12)
      ========================================================= */
   const HOURLY_DATA = [
-    { h: 0, count: 625, note: 'Thức qua nửa đêm (31/10 giải câu đố, 04/12 xin 1 cái ôm chữa lành).' },
-    { h: 1, count: 92, note: 'Những đêm khó ngủ hoặc thức muộn tâm sự nhẹ trước khi tắt đèn.' },
-    { h: 2, count: 4, note: 'Thức chạy deadline hoặc mất ngủ nhẹ rồi lại dặn nhau nghỉ sớm.' },
+    { h: 0, count: 995, note: 'Thức qua nửa đêm (31/10 giải câu đố, 04/12 xin ôm chữa lành & 07/12 chờ Quỳnh đi concert về).' },
+    { h: 1, count: 258, note: 'Những đêm khó ngủ hoặc thức muộn tâm sự nhẹ trước khi tắt đèn.' },
+    { h: 2, count: 8, note: 'Thức chạy deadline hoặc 02h44 ngày 09/12 gửi voice thì thầm “meomeo”.' },
     { h: 3, count: 5, note: '3h21 sáng ngày 26/11 Quỳnh mất ngủ tỉnh giấc nhắn chúc An ngủ ngon.' },
-    { h: 4, count: 298, note: '4h–4h30 sáng: cuộc gọi đánh thức đầu tiên ngày 02/11 cho Quỳnh ôn thi.' },
-    { h: 5, count: 1064, note: 'Khung giờ huyền thoại: gọi đại ca dậy lúc 5h sáng & dặn mặc ấm.' },
-    { h: 6, count: 880, note: '6h sáng qua hẻm đón nhau đi học, giữ “chuỗi đi xe” mỗi ngày.' },
-    { h: 7, count: 482, note: 'Tới trường, dặn nhau ăn sáng và 07h22 ngày 04/12 mang áo khoác sang 12A1.' },
-    { h: 8, count: 751, note: 'Tranh thủ nhắn trêu nhau giữa giờ giải lao hoặc tiết trống ở trường.' },
-    { h: 9, count: 599, note: 'Ra chơi chạy sang dãy đối diện nhìn Quỳnh một chút rồi lại chạy về lớp.' },
-    { h: 10, count: 451, note: 'Hỏi thăm bài vở và nhắc nhau đừng bỏ bữa trưa.' },
-    { h: 11, count: 451, note: 'Canh giờ tan tiết 5, hẹn đứng yên ở dãy quen để đèo nhau về.' },
-    { h: 12, count: 2452, note: 'Đỉnh trưa: tan học về tới nhà, vừa ăn trưa vừa kể đủ thứ chuyện trên lớp.' },
-    { h: 13, count: 1761, note: 'Chuyện trưa trước giờ ngủ: nhớ nhắc Quỳnh uống canxi trước 13:00!' },
-    { h: 14, count: 844, note: 'Chuẩn bị lên phòng STEM hoặc đi học thêm buổi chiều.' },
-    { h: 15, count: 1109, note: '15h40 ngày 08/11: suất chiếu “Bò sữa bay” dưới cơn mưa First Date.' },
-    { h: 16, count: 1609, note: 'Tan ca chiều, ghé STEM gặp nhau 15 phút (nhưng hôm nào cũng ráng ghé).' },
-    { h: 17, count: 1516, note: '17h19 ngày 26/09: tin nhắn đầu tiên Quỳnh hỏi An đề cast Ban Ro.' },
-    { h: 18, count: 1676, note: '18h18 ngày 01/11: khoảnh khắc An lấy hết can đảm ngỏ ý tìm hiểu Quỳnh.' },
-    { h: 19, count: 2959, note: 'Sau bữa tối, vừa học bài vừa kể chuyện cả ngày cho nhau nghe.' },
-    { h: 20, count: 3004, note: 'Giờ cao điểm 20h: tan học thêm, đi dạo hẻm Ngô Mây & nhắn không muốn dứt.' },
-    { h: 21, count: 2745, note: 'Giờ vàng đi dạo (21h00), học Google Meet cùng nhau & đố chữ.' },
-    { h: 22, count: 2494, note: 'Khuya lắng xuống: tâm sự thật lòng, nghe voice & chúc ngủ ngon.' },
-    { h: 23, count: 1351, note: '23h04 ngày 06/11: xác nhận TRUE! Kèm lời chúc kèm 🐄💗 mỗi đêm.' }
+    { h: 4, count: 302, note: '4h–4h30 sáng: cuộc gọi đánh thức đầu tiên ngày 02/11 cho Quỳnh ôn thi.' },
+    { h: 5, count: 1125, note: 'Khung giờ huyền thoại: gọi đại ca dậy lúc 5h sáng & dặn mặc ấm.' },
+    { h: 6, count: 1040, note: '6h sáng qua hẻm đón nhau đi học, giữ “chuỗi đi xe” mỗi ngày.' },
+    { h: 7, count: 577, note: 'Tới trường, dặn nhau ăn sáng và 07h22 ngày 04/12 mang áo khoác sang 12A1.' },
+    { h: 8, count: 808, note: 'Tranh thủ nhắn trêu nhau giữa giờ giải lao hoặc tiết trống ở trường.' },
+    { h: 9, count: 639, note: 'Ra chơi chạy sang dãy đối diện nhìn Quỳnh một chút rồi lại chạy về lớp.' },
+    { h: 10, count: 569, note: 'Hỏi thăm bài vở và nhắc nhau đừng bỏ bữa trưa.' },
+    { h: 11, count: 666, note: 'Canh giờ tan tiết 5, hẹn đứng yên ở dãy quen để đèo nhau về.' },
+    { h: 12, count: 2801, note: 'Đỉnh trưa: tan học về tới nhà, vừa ăn trưa vừa kể đủ thứ chuyện trên lớp.' },
+    { h: 13, count: 2074, note: 'Chuyện trưa trước giờ ngủ: nhớ nhắc Quỳnh uống canxi trước 13:00!' },
+    { h: 14, count: 903, note: 'Chuẩn bị lên phòng STEM hoặc đi học thêm buổi chiều.' },
+    { h: 15, count: 1205, note: '15h40 ngày 08/11: suất chiếu “Bò sữa bay” dưới cơn mưa First Date.' },
+    { h: 16, count: 1924, note: 'Tan ca chiều, ghé STEM gặp nhau 15 phút (nhưng hôm nào cũng ráng ghé).' },
+    { h: 17, count: 1686, note: '17h19 ngày 26/09: tin nhắn đầu tiên Quỳnh hỏi An đề cast Ban Ro.' },
+    { h: 18, count: 2039, note: '18h18 ngày 01/11: khoảnh khắc An lấy hết can đảm ngỏ ý tìm hiểu Quỳnh.' },
+    { h: 19, count: 3289, note: 'Giờ cao điểm 19h: sau bữa tối vừa học bài, kể chuyện cả ngày vừa chuẩn bị đi dạo.' },
+    { h: 20, count: 3187, note: '20h tối: tan học thêm, đi dạo hẻm Ngô Mây & nhắn không muốn dứt.' },
+    { h: 21, count: 2845, note: 'Giờ vàng đi dạo (21h00), học Google Meet cùng nhau & đố chữ.' },
+    { h: 22, count: 2662, note: 'Khuya lắng xuống: tâm sự thật lòng, nghe voice & chúc ngủ ngon.' },
+    { h: 23, count: 1645, note: '23h04 ngày 06/11: xác nhận TRUE! Kèm lời chúc kèm 🐄💗 mỗi đêm.' }
   ];
 
   const STREAK_DATA = [
@@ -48,7 +48,7 @@
     { d: '12/11', c: 524, m: 'An đổi mật khẩu máy thành 909030 (đảo ngược 03/09/2009).' },
     { d: '13/11', c: 484, m: 'An tựa vai Quỳnh ở STEM được xoa đầu, rồi giao acc Gemini “1 ngoại lệ”.' },
     { d: '14/11', c: 633, m: 'Quỳnh dỗ An khóc & cam kết không bao giờ xem đây là “trải nghiệm”.' },
-    { d: '15/11', c: 230, m: 'Lần đầu An cắt gáy sau 3 năm theo ý Quỳnh, tối đi xem phim về muộn.' },
+    { d: '15/11', c: 230, m: 'Lần đầu An cắt gáy sau 3 năm theo ý Quỳnh: “Mẹ nói ko nghe / Gái nói thì cạo vội”.' },
     { d: '16/11', c: 585, m: '21h09: Quỳnh rủ An ra biển ngồi xíu để cùng chữa lành.' },
     { d: '17/11', c: 606, m: 'Ghi chú Quỳnh ghét Phở Nam, kể lại duyên từ lúc cast Ban Robotics.' },
     { d: '18/11', c: 512, m: 'Quỳnh mất 15 phút chọn nhạc Note đôi, ảnh An cười làm Quỳnh “dặm bùa”.' },
@@ -59,7 +59,7 @@
     { d: '23/11', c: 1298, m: 'Quỳnh mang cao gót trầy chân, đi dạo ngõ Big C rồi bàn xưng hô tương lai.' },
     { d: '24/11', c: 1175, m: 'Học bài ở quán Một nơi: An để ý Quỳnh uống nửa ly & Quỳnh tăng lên 38kg.' },
     { d: '25/11', c: 756, m: 'Quỳnh đột ngột đau đầu mờ mắt, An làm hộ 29 móc khóa Canva trong 25 phút.' },
-    { d: '26/11', c: 1318, m: 'Đặt daily task ăn sáng, An viết tâm thư chứng minh không quên 03/11.' },
+    { d: '26/11', c: 1318, m: 'Đặt daily task ăn sáng.' },
     { d: '27/11', c: 1023, m: 'Chiều đi mưa về đan tay thật chặt, lần đầu An kẹp tóc cho Quỳnh.' },
     { d: '28/11', c: 1090, m: 'Quỳnh nghe voice sáng của An, dọa “chặt chân” nếu chạy xe ngập nước.' },
     { d: '29/11', c: 1274, m: 'Chốt 3 daily task, phát hiện quy ước ngược 🐄💗 và 💗🐄.' },
@@ -67,7 +67,15 @@
     { d: '01/12', c: 604, m: '21h30: Quỳnh hỏi trúng phóc “10/12 hả 🙄” & kể thích cẩm tú cầu, capybara.' },
     { d: '02/12', c: 855, m: 'Nghe nhạc “In love” / “Lễ Đường”, tâm sự thật sâu về tương lai.' },
     { d: '03/12', c: 888, m: 'Ăn trưa bánh canh, áo mưa Capybara & tối Quỳnh nói “muốn chạy vào lòng ai đó”.' },
-    { d: '04/12', c: 568, m: 'Quỳnh sốt lạnh mặc áo khoác của An, tối được ôm chữa lành & rcm “Từ bao giờ”.' }
+    { d: '04/12', c: 581, m: 'Quỳnh sốt lạnh mặc áo khoác của An, tối được ôm chữa lành & rcm “Từ bao giờ”.' },
+    { d: '05/12', c: 696, m: 'Quỳnh tự giác uống thuốc sáng, cô An xem ảnh khen duyệt & đêm hỏi “khi nào đổi thành Bồ e”.' },
+    { d: '06/12', c: 721, m: 'Chạy KHKT mệt lả được Quỳnh giục về nghỉ, tối Quỳnh đi coi concert còn An thức chờ nhắn tin về an toàn.' },
+    { d: '07/12', c: 1035, m: 'Hơn 1.000 tin từ đêm 0h29 chờ Quỳnh về nhà tới ngày thi KHKT kẹt đường, tối Quỳnh kể thích “Chờ chút” & “Cứ thế”.' },
+    { d: '08/12', c: 475, m: 'Chiều ở STEM Quỳnh lần đầu nằm tựa vào lòng An ngủ, nghe tim An đập khá nhanh mà tưởng tiếng gió.' },
+    { d: '09/12', c: 606, m: 'Voice 2h44 sáng, Quỳnh bảo tỏ tình “phải vấp vấp run run mới thật” & đêm 23h55 dặn An bỏ bớt kính ngữ.' },
+    { d: '10/12', c: 484, m: 'Khám ra viêm xoang nên giao nhiệm vụ nhắc mặc áo khoác, trêu An “vỡ kế hoạch” 10/12.' },
+    { d: '11/12', c: null, m: 'Đếm ngược ngày cuối trước khi chốt kèo 12/12.' },
+    { d: '12/12', c: null, m: 'Ngày 12/12: hai con số chẵn đứng cạnh nhau.' }
   ];
 
   const MILESTONES = [
@@ -92,7 +100,7 @@
       category: 'origin',
       highlight: false,
       tag: 'Tin nhắn đầu tiên',
-      title: 'Hai chữ “VEXCODE VR” mở đầu 29.222 tin nhắn',
+      title: 'Hai chữ “VEXCODE VR” mở đầu 33.252 tin nhắn',
       summary: 'Quỳnh nhắn hỏi đề cast Ban Robotics trên web gì để tìm hiểu sơ, còn An khi đó trả lời đúng 2 chữ khô khan chuẩn dân kỹ thuật.',
       messages: [
         { s: 'Q', t: '17:19', text: 'Em ơi / Bên ban Ro / Cast bài jz' },
@@ -246,7 +254,7 @@
       highlight: true,
       tag: 'KỶ LỤC 1.489 TIN · TRUE',
       title: 'Đêm xác nhận TRUE: “Thật ra cái ôm là câu trả lời”',
-      summary: 'Ngày nhắn nhiều nhất suốt 45 ngày. Quỳnh tiết lộ chưa từng ôm bạn khác giới nào khi ngồi sau xe, nên cái ôm eo hôm An ngỏ ý tìm hiểu chính là đáp án TRUE.',
+      summary: 'Ngày nhắn nhiều nhất suốt 53 ngày. Quỳnh tiết lộ chưa từng ôm bạn khác giới nào khi ngồi sau xe, nên cái ôm eo hôm An ngỏ ý tìm hiểu chính là đáp án TRUE.',
       messages: [
         { s: 'Q', t: '22:53', text: 'chị đã từng ôm ai khác giới khi ngồi sau xe đâu?' },
         { s: 'Q', t: '23:04', text: 'thra cái ôm là câu trl:) / nhma t đã quên nói vs m rằng t chx ôm ai:)' },
@@ -332,18 +340,50 @@
     },
     {
       id: 'm18',
-      date: '01/12 – 10/12',
-      time: '21:30 · Hôm qua → Hôm nay',
+      date: '01/12 – 06/12',
+      time: '01/12, 04/12 & 06/12',
       category: 'love',
-      highlight: true,
-      tag: 'ĐẾM NGƯỢC 10/12',
-      title: '“10/12 hả 🙄”, áo khoác khi sốt & bài hát “Từ bao giờ”',
-      summary: 'Quỳnh đoán trúng ngày 10/12 từ phép tính “ngày lẻ loi tạo thành số chẵn”. Hôm 04/12 Quỳnh cảm sốt, An mang áo khoác sang tận lớp, tối nhận cái ôm chữa lành và hẹn bài “Từ bao giờ”.',
+      highlight: false,
+      tag: 'Duyệt & Chờ về',
+      title: '“10/12 hả 🙄”',
+      summary: 'Quỳnh đoán trúng ngày dự định 10/12, cô của An xem ảnh xong chấm “duyệt”, rồi đêm 06/12 An thức đợi Quỳnh đi xem concert về tận cửa mới chịu ngủ.',
       messages: [
         { s: 'Q', t: '01/12 · 21:30', text: '10/12 hả 🙄' },
-        { s: 'A', t: '01/12 · 21:40', text: 'ngày chúng ta lẻ loi hoặc là tạo thành một số chẵn' },
         { s: 'Q', t: '04/12 · 00:03', text: 'Ngày mai ai đó có đc đòi hỏi 1 cái ôm từ ai đó để chữa lành cho tối nay hong 👉👈' },
-        { s: 'Q', t: '04/12 · 21:59', text: 'Chị rcm em up bài "Từ bao giờ" tại bx giờ t ghiền bài đó 😔' }
+        { s: 'Q', t: '05/12 · 23:35', text: 'Kiểu chừng nào cụm "Chị e" sẽ đc thay bằng "Bồ e" 🤔' },
+        { s: 'A', t: '07/12 · 00:25', text: 'đợi chị về rùi e mới ngủ', react: '💗' }
+      ]
+    },
+    {
+      id: 'm19',
+      date: '07/12 – 08/12',
+      time: 'Chiều STEM · 21:32',
+      category: 'love',
+      highlight: false,
+      tag: 'Nhịp tim phòng STEM',
+      title: 'Lần đầu nằm tựa vào lòng An & tiếng tim đập bị tưởng là tiếng gió',
+      summary: 'Giữa tuần cảm cúm và thi KHKT mệt nhoài, Quỳnh vẫn ghé phòng STEM bên cạnh An rồi nằm tựa vào lòng An ngủ. Tối về Quỳnh bật cười kể nghe tim An đập nhanh mà tưởng tiếng gió.',
+      messages: [
+        { s: 'Q', t: '08/12 · 21:32', text: 'Hồi chìu / Ai đó phát hiện tim ai đó đập khá nhanh 🤪' },
+        { s: 'Q', t: '08/12 · 21:35', text: 'Kiểu ban đầu chị tưởng là tiếng gió:) / Xong t mới "Này phòng kín mà":)' },
+        { s: 'A', t: '08/12 · 21:38', text: 'cái đó k fake đc / nma kiểu, lần đầu có ai đó nằm vô lòng mik ý' },
+        { s: 'Q', t: '08/12 · 21:30', text: 'Nay m ms unblock thêm cái sở thích mới là sờ má t đk 😏' }
+      ]
+    },
+    {
+      id: 'm20',
+      date: '09/12 – 12/12',
+      time: 'Lời hứa trước ngày 15 → Hôm nay',
+      category: 'love',
+      highlight: true,
+      tag: 'ĐẾM NGƯỢC 12/12',
+      title: '“Phải vấp vấp run run"',
+      summary: 'Quỳnh bảo tỏ tình cứ vấp vấp run run mới thật, dặn An đừng kính ngữ nữa và giao thêm nhiệm vụ áo khoác khi khám ra viêm xoang. Kế hoạch 10/12 lùi lại hai ngày sang 12/12 — vẫn đúng hẹn trước ngày 15 và đủ hai số chẵn cho hai đứa.',
+      messages: [
+        { s: 'Q', t: '09/12 · 12:41', text: 'Kiểu m thoại mượt t mới thấy giả:) / Phải vấp vấp run run:)' },
+        { s: 'A', t: '09/12 · 19:50', text: 'nếu 3 tháng trc thì EPIC là tất cả của e r / còn h thì hăm / h ai đó là tất cả của e' },
+        { s: 'Q', t: '09/12 · 23:53', text: 'Kiểu chị đã xác định bước vào mqh vs e thì c đã ko coi e như thk e trai r, mqh của chị vs em có phải tiền bối - hậu bối đâu mà xin với lỗi 🥲', react: '💗' },
+        { s: 'Q', t: '10/12 · 12:19', text: 'Nhma nhma m fake news vl / Tính ra t đoán đúng mờ 😡 / Cái đó là do vỡ kế hoạch mò, ai tính:)' }
       ]
     }
   ];
@@ -366,9 +406,9 @@
         body: 'Dù chê đồ len đắt Quỳnh vẫn chịu chi mua hoa len, thú móc len. Tự viết thư tay cũng cực cầu toàn, sai một chữ là bỏ viết lại, ký tên bằng hình người que bắn tim.'
       },
       {
-        badge: 'Âm nhạc · 02/12 & 04/12',
-        title: 'Nhạc Vũ, “In love”, “Lễ Đường” & “Từ bao giờ”',
-        body: 'Quỳnh tự nhận là “đạo nhạc cưới” (Lễ Đường, Một đời), nghe rất nhiều nhạc Vũ, mê In love và dạo này ghiền nhất bài “Từ bao giờ”.'
+        badge: 'Âm nhạc · 02/12 & 07/12',
+        title: 'Nhạc Vũ, “Từ bao giờ”, “Chờ chút” & “Cứ thế”',
+        body: 'Quỳnh tự nhận là “đạo nhạc cưới” (Lễ Đường, Một đời), nghe nhiều nhạc Vũ, ghiền “Từ bao giờ” và dạo này mê thêm “Chờ chút” với “Cứ thế” (“Ta cứ thế cứ thế iu nhìu thêm”).'
       },
       {
         badge: 'Phim & Sách · 06/11 & 23/11',
@@ -406,6 +446,11 @@
         badge: 'Đáng yêu · 23/11',
         title: 'Những pha “lag CPU” rất Khánh Quỳnh',
         body: 'Đau chân phải nhưng tưởng dán nhầm chân trái, mua bánh tráng trộn Nguyễn Lữ rẽ nhầm Nguyễn Nhạc, còn thích ngồi sau xe bóp cục mochi 68kg của An.'
+      },
+      {
+        badge: 'Đôi mắt · 05/12',
+        title: 'Cận loạn bẩm sinh & “không kính là phế 80%”',
+        body: 'Quỳnh bị loạn bẩm sinh nên thiếu kính là nhìn đâu cũng thành mảng màu chồng lên nhau, còn đùa hỏi mai mốt làm cô dâu có được đeo kính không.'
       }
     ],
     care: [
@@ -415,9 +460,9 @@
         body: 'Quỳnh hễ không đau là hay quên thuốc, nên An có nhiệm vụ nhắc Quỳnh uống thuốc sau ăn sáng, tối, uống canxi trước 1h chiều và nhỏ mắt đủ 4 cữ.'
       },
       {
-        badge: 'Mưa & Lạnh · 08/11 & 04/12',
-        title: 'Sợ sét, dễ cảm lạnh & ghét bị ướt áo',
-        body: 'Trời mưa sấm sét Quỳnh sợ tới mức có thể khóc, tay lái lại yếu nên trời mưa gió là An giữ áo khoác, áo mưa hoặc chở Quỳnh về tận nơi.'
+        badge: 'Mưa, Lạnh & Viêm xoang · 08/12 & 10/12',
+        title: 'Sợ sét, viêm xoang & “nhiệm vụ áo khoác”',
+        body: 'Trời mưa sấm sét Quỳnh sợ tới mức có thể khóc, lại mới khám ra viêm xoang nên Quỳnh giao thẳng nhiệm vụ: đi dạo là phải kiểm tra Quỳnh có mặc áo khoác và tuyệt đối cấm tắm đêm.'
       },
       {
         badge: 'Giấc ngủ · 20/11 & 01/12',
@@ -435,9 +480,9 @@
         body: 'Quỳnh sợ nhất bị bơ hoặc ngủ quên giữa chừng không báo. Dù bận hay buồn ngủ tới mấy An cũng phải nhắn một tiếng rồi mới tắt máy.'
       },
       {
-        badge: 'Ngày cần né · 14/11 & 27/11',
+        badge: 'Ngày cần né · 14/11 & 09/12',
         title: 'Né ngày lễ, đồng phục & tuyệt đối cấm câu kia',
-        body: 'Chọn ngày thường thay vì Giáng sinh, né ngày 9, 18, 22, 24, 25. Nếu tạo bất ngờ ở trường thì né ngày mặc đồng phục và tuyệt đối không nói câu bị cấm.'
+        body: 'Chọn ngày thường trước 15/12 thay vì Giáng sinh, né ngày 9, 18, 22, 24, 25 (mà chiều 09/12 Quỳnh quên luôn lý do né 22 — tín hiệu siêu tốt!). Tránh ngày mặc đồng phục và tuyệt đối không nói câu bị cấm.'
       }
     ],
     code: [
@@ -454,7 +499,7 @@
       {
         badge: 'Kỷ niệm · 30/11',
         title: 'Cái ôm 2 giây (“hối hận rồi Ronaldo”)',
-        body: 'Sáng 30/11 ôm từ đằng trước mà An ngại quá buông sau đúng 2 giây, bị Quỳnh nhắc suốt cả tuần. Sau 10/12 An xin phép ôm lâu gấp trăm lần để bù.'
+        body: 'Sáng 30/11 ôm từ đằng trước mà An ngại quá buông sau đúng 2 giây, bị Quỳnh nhắc suốt cả tuần. Sau 12/12 An xin phép ôm lâu hơn hẳn để bù nha.'
       },
       {
         badge: 'Biệt danh · 03/11 & 24/11',
@@ -464,12 +509,12 @@
       {
         badge: 'Tỏ tình · 03/11 & 06/11',
         title: 'Hệ thống True / False / Not Given',
-        body: 'Từ chuỗi ngày đe “kick” và “+1 ngữ liệu để đánh false” đến đêm 06/11 vỡ òa thành chữ TRUE, đúng kiểu ngôn ngữ riêng chỉ hai đứa nhìn vào là bật cười.'
+        body: 'Từ chuỗi ngày đe “kick” và “+1 ngữ liệu để đánh false” và đêm 06/11 thành chữ TRUE.'
       },
       {
-        badge: 'Tương lai · 29/11 & 03/12',
-        title: '“Đằng ấy – Đằng này” & phép thử xưng hô mới',
-        body: 'Quỳnh từng bảo nếu cài app đếm ngày sẽ để “Đằng ấy – Đằng này”, và câu đầu tiên An gọi Quỳnh sau khi Quỳnh gật đầu… để 10/12 An nói nhỏ cho Quỳnh nghe nhé.'
+        badge: 'Xưng hô · 09/12 & 10/12',
+        title: '“Đằng ấy – Đằng này”, thang đo caplock & tên “Bắp ơi”',
+        body: 'Nhắn nguyên tên in hoa “HUỲNH GIA AN” là lệnh rep gấp, còn Quỳnh thích nhất được gọi là “Bắp ơi” — nhưng cấm ghép chữ “chị” đi cùng, đợi chốt 12/12 xong mới được gọi.'
       }
     ]
   };
@@ -477,19 +522,19 @@
   const WISHES = [
     {
       title: 'Điều 01 · Bình an, khỏe mạnh & đừng quên thuốc',
-      body: 'An nhớ Quỳnh hay bị đau đầu mỗi khi căng thẳng và dễ cảm sốt lúc giao mùa. An chỉ mong tâm trạng Quỳnh lúc nào cũng nhẹ nhõm, ngủ đủ giấc, ăn uống đúng bữa và nhớ uống thuốc đều để bà ngoại, ba mẹ và An đều yên tâm.'
+      body: 'Quỳnh hay đau đầu lúc căng thẳng với dễ cảm lúc giao mùa. Nhớ ngủ đủ, ăn đúng bữa với uống thuốc đều để đỡ mệt hơn nha.'
     },
     {
       title: 'Điều 02 · Vững vàng qua năm cuối 12A1',
-      body: 'Năm cuối cấp nhiều áp lực đề thi, ĐGNL lẫn việc lớp việc ban. Bất cứ khi nào mệt hay cần làm gấp Canva, slide, cắt giấy, Quỳnh cứ quăng qua cho con bò đa năng này nhé, lúc nào An cũng ưu tiên Quỳnh đầu tiên.'
+      body: 'Năm cuối cấp nhiều áp lực đề thi, ĐGNL lẫn việc lớp việc ban. Lúc nào mệt hay cần làm gấp Canva, slide, cắt giấy, Quỳnh cứ quăng qua cho An làm phụ nha.'
     },
     {
       title: 'Điều 03 · Chạm tới ước mơ',
-      body: 'Từ ước mơ bác sĩ ngày trước tới định hướng An toàn thực phẩm và dự định du học sau đại học, An tin sự thông minh và trách nhiệm của Quỳnh sẽ đưa Quỳnh tới đúng nơi Quỳnh mong muốn, miễn là luôn giữ sức khỏe trước đã.'
+      body: 'An tin Quỳnh làm được hết, miễn là giữ sức khỏe trước đã.'
     },
     {
-      title: 'Điều 04 · Luôn là “1 ngoại lệ duy nhất” được cưng',
-      body: 'Quỳnh không cần phải tự dựng lớp bảo vệ hay gồng mình mạnh mẽ một mình nữa. Từ 03/11 tới 10/12 và những tháng ngày sau, mong Quỳnh luôn được đối xử dịu dàng và thoải mái làm nũng bất cứ lúc nào Quỳnh muốn.'
+      title: 'Điều 04 · Bớt gồng một mình lại xíu',
+      body: 'Quỳnh không cần lúc nào cũng phải tự gồng hết mọi thứ một mình đâu. Từ 03/11 tới 12/12 và sau này nữa, có gì mệt hay muốn làm nũng thì cứ nói An nghe.'
     }
   ];
 
@@ -1194,7 +1239,7 @@
       const heartY = midY - doveH * 0.54;
 
       if (!chargeHeart && elapsed < T_EXPLODE) {
-        openPromptText.textContent = 'Một món quà nhỏ từ trái tim...';
+        openPromptText.textContent = 'Đang gửi lá thư tới Quỳnh...';
         chargeHeart = document.createElement('div');
         chargeHeart.className = 'dove-heart-charge';
         chargeHeart.style.left = `${heartX}px`;
@@ -1342,7 +1387,7 @@
   const sections = ['sec-hero', 'sec-timeline', 'sec-dossier', 'sec-play', 'sec-wishes', 'sec-finale']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
-  const SECTION_NAMES = ['Con số', 'Mốc thời gian', 'Sổ tay', 'Góc vui', 'Lời chúc', '10/12'];
+  const SECTION_NAMES = ['Con số', 'Mốc thời gian', 'Sổ tay', 'Góc vui', 'Lời chúc', '12/12'];
 
   function updateTimelineSpine() {
     if (!timelineShell || !timelineSpineFill) return;
@@ -1430,7 +1475,7 @@
     if (currentSecIdx === sections.length - 1 && companionBot && botBubble) {
       companionBot.classList.add('is-happy');
       if (companionWrap) companionWrap.classList.add('is-speaking');
-      botBubble.textContent = '10/12 rồi, Quỳnh bấm nút TRUE phía trên đi nha 💗🐄';
+      botBubble.textContent = '12/12 rồi, Quỳnh bấm nút TRUE phía trên đi nha 💗🐄';
       setTimeout(() => {
         companionBot.classList.remove('is-happy');
         if (companionWrap) companionWrap.classList.remove('is-speaking');
@@ -1466,7 +1511,7 @@
   });
 
   /* =========================================================
-     7. RENDER DATA ART (24H RHYTHM & 36-DAY STREAK)
+     7. RENDER DATA ART (24H RHYTHM & 44-DAY STREAK)
      ========================================================= */
   function renderRhythmChart() {
     if (!rhythmChart) return;
@@ -1479,7 +1524,7 @@
       btn.className = 'rhythm-bar';
       if (item.h >= 19 && item.h <= 22) btn.classList.add('is-peak');
       else if (item.h >= 4 && item.h <= 6) btn.classList.add('is-early');
-      if (item.h === 20) btn.classList.add('is-active');
+      if (item.h === 19) btn.classList.add('is-active');
 
       const pct = Math.max(5, Math.round((item.count / maxVal) * 100));
       btn.style.setProperty('--bar-h', `${pct}%`);
@@ -1489,7 +1534,7 @@
         rhythmChart.querySelectorAll('.rhythm-bar').forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         const hh = String(item.h).padStart(2, '0');
-        rhythmReadout.innerHTML = `<strong>${hh}:00 – ${hh}:59</strong><span>${item.count.toLocaleString('vi-VN')} tin nhắn · ${item.note}</span>`;
+        rhythmReadout.innerHTML = `<strong>${hh}:00 – ${hh}:59</strong><span>${item.count.toLocaleString('vi-VN')} tin nhắn</span>`;
       });
 
       rhythmChart.appendChild(btn);
@@ -1504,22 +1549,28 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'streak-cell';
+      const hasCount = typeof day.c === 'number';
       let lv = 1;
-      if (day.c >= 1200) lv = 4;
-      else if (day.c >= 900) lv = 3;
-      else if (day.c >= 600) lv = 2;
+      if (hasCount) {
+        if (day.c >= 1200) lv = 4;
+        else if (day.c >= 900) lv = 3;
+        else if (day.c >= 600) lv = 2;
+      } else {
+        lv = day.d === '12/12' ? 4 : 2;
+      }
       btn.dataset.lv = String(lv);
       if (day.d === '06/11') btn.classList.add('is-record');
       if (day.d === '03/11') btn.classList.add('is-active');
 
       btn.textContent = day.d.slice(0, 2);
-      btn.title = `${day.d}: ${day.c.toLocaleString('vi-VN')} tin`;
-      btn.setAttribute('aria-label', `Ngày ${day.d}, ${day.c} tin nhắn`);
+      btn.title = hasCount ? `${day.d}: ${day.c.toLocaleString('vi-VN')} tin` : day.d;
+      btn.setAttribute('aria-label', hasCount ? `Ngày ${day.d}, ${day.c} tin nhắn` : `Ngày ${day.d}`);
 
       btn.addEventListener('click', () => {
         streakGrid.querySelectorAll('.streak-cell').forEach((c) => c.classList.remove('is-active'));
         btn.classList.add('is-active');
-        streakReadout.innerHTML = `<strong>${day.d} · ${day.c.toLocaleString('vi-VN')} tin</strong><span>${day.m}</span>`;
+        const label = hasCount ? `${day.d} · ${day.c.toLocaleString('vi-VN')} tin` : day.d;
+        streakReadout.innerHTML = `<strong>${label}</strong><span>${day.m}</span>`;
       });
 
       streakGrid.appendChild(btn);
@@ -1527,7 +1578,7 @@
   }
 
   /* =========================================================
-     8. RENDER INTERACTIVE TIMELINE (18 MILESTONES)
+     8. RENDER INTERACTIVE TIMELINE (20 MILESTONES)
      ========================================================= */
   function renderTimeline() {
     if (!timelineList) return;
@@ -1685,8 +1736,8 @@
       const doneCount = taskItems.filter((item) => item.classList.contains('is-done')).length;
       if (hugBadge) {
         hugBadge.textContent = doneCount === taskItems.length
-          ? `Điểm ngoan: 4/4 (+4 cái ôm 💗)`
-          : `Điểm ngoan: ${doneCount}/4`;
+          ? `Điểm ngoan: ${taskItems.length}/${taskItems.length} (+${taskItems.length} cái ôm 💗)`
+          : `Điểm ngoan: ${doneCount}/${taskItems.length}`;
       }
       if (btn.classList.contains('is-done') && e.clientX) {
         spawnBurst(e.clientX, e.clientY, 8);
@@ -1724,9 +1775,9 @@
      14. FINALE DECISION, KEEPSAKE PNG GENERATOR & REPLY
      ========================================================= */
   const TEASE_LINES = [
-    'Thái độ con bò lúc nào cũng ngoan, chỉ hay ngủ quên tí thôi mà đại ca 🥺',
-    'Quỳnh đừng “kick” nữa mà — cho con bò nhận danh phận từ 10/12 nha 🐄💗',
-    'Thôi mà Bắp ơi, bấm nút hồng bên trái để mở Chứng nhận 10/12 đi Quỳnh 🫰🏻'
+    'Con bò bình thường ngoan lắm, chỉ hay ngủ quên xíu thôi đại ca.',
+    'Đừng “kick” nữa mà, chốt 12/12 cho con bò có danh phận đi Quỳnh 🐄',
+    'Bắp ơi bấm nút bên trái mở Chứng nhận 12/12 đi nè.'
   ];
 
   if (btnTease) {
@@ -1739,7 +1790,7 @@
   if (btnAcceptTrue) {
     btnAcceptTrue.addEventListener('click', (e) => {
       certificateCard.classList.add('is-unlocked');
-      teaseNote.textContent = 'Chốt đơn TRUE 100%! Hết cảnh “hong danh phận” rồi nha Quỳnh ơi 💗🐄';
+      teaseNote.textContent = 'Chốt TRUE 100%! Hết cảnh “hong danh phận” rồi nha 💗🐄';
       const rect = btnAcceptTrue.getBoundingClientRect();
       const cx = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
       const cy = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
@@ -1875,7 +1926,7 @@
     drawCenteredFit('LƯU TRỮ KỶ NIỆM · QUỐC HỌC QUY NHƠN', 540, 206, 760, `600 15px ${FONT_MONO}`, '#9B7B5B');
 
     // 4. Hero Date & Quote
-    drawCenteredFit('10 · 12 · 2026', 540, 318, 820, `italic 600 96px ${FONT_SERIF}`, '#BC5E42');
+    drawCenteredFit('12 · 12 · 2026', 540, 318, 820, `italic 600 96px ${FONT_SERIF}`, '#BC5E42');
     drawCenteredFit('“Ngày chúng ta lẻ loi hoặc là tạo thành một số chẵn”', 540, 376, 820, `italic 400 26px ${FONT_SERIF}`, '#6E5B4B');
 
     // Ornamental divider with heart
@@ -1935,7 +1986,7 @@
     ctx.stroke();
     ctx.restore();
 
-    drawCenteredFit('26/09 (VEXCODE VR)  →  03/11  →  10/12', 540, 740, 740, `700 23px ${FONT_MONO}`, '#8F5620');
+    drawCenteredFit('26/09 (VEXCODE VR)  →  03/11  →  12/12', 540, 740, 740, `700 23px ${FONT_MONO}`, '#8F5620');
 
     ctx.save();
     ctx.strokeStyle = 'rgba(181, 116, 53, 0.22)';
@@ -1946,14 +1997,13 @@
     ctx.stroke();
     ctx.restore();
 
-    drawCenteredFit('29.222 tin nhắn  ·  36 ngày liên tiếp không nghỉ', 540, 826, 740, `600 23px ${FONT_SANS}`, '#2C2119');
-    drawCenteredFit('Nhạc nền: “Hãy đến đây bên anh trong một chiều trời thu”', 540, 882, 740, `500 20px ${FONT_SANS}`, '#5C4B3C');
-    drawCenteredFit('Trạng thái: Hết cảnh hong danh phận · TRUE ✓', 540, 926, 740, `600 20px ${FONT_SANS}`, '#54785C');
-    drawCenteredFit('Từ hai chữ VEXCODE VR khô khan đến cái gật đầu ngày 10/12', 540, 976, 740, `italic 400 19px ${FONT_SERIF}`, '#7A6655');
+    drawCenteredFit('33.252 tin nhắn  ·  44 ngày liên tiếp không nghỉ', 540, 834, 740, `600 23px ${FONT_SANS}`, '#2C2119');
+    drawCenteredFit('Trạng thái: Hết cảnh hong danh phận · TRUE ✓', 540, 892, 740, `600 20px ${FONT_SANS}`, '#54785C');
+    drawCenteredFit('Từ hai chữ VEXCODE VR tới cái gật đầu ngày 12/12', 540, 950, 740, `italic 400 19px ${FONT_SERIF}`, '#7A6655');
 
     // 7. Handwritten Footer & Keepsake Seal
-    drawCenteredFit('Giữ lại một ngày thường thật đẹp của hai đứa', 540, 1086, 800, `700 38px ${FONT_SCRIPT}`, '#6A5342');
-    drawCenteredFit('Quốc Học Quy Nhơn  ·  10/12/2026  ·  🐄 💗 🌽', 540, 1158, 760, `600 20px ${FONT_SANS}`, '#8F5620');
+    drawCenteredFit('Lưu lại một ngày thường đáng nhớ của hai đứa', 540, 1086, 800, `700 38px ${FONT_SCRIPT}`, '#6A5342');
+    drawCenteredFit('Quốc Học Quy Nhơn  ·  12/12/2026  ·  🐄 💗 🌽', 540, 1158, 760, `600 20px ${FONT_SANS}`, '#8F5620');
 
     // Decorative circular wax/ink seal on bottom right
     ctx.save();
@@ -1975,11 +2025,11 @@
     ctx.font = `700 13px ${FONT_MONO}`;
     ctx.fillText('TRUE ✓', 0, -4);
     ctx.font = `600 12px ${FONT_MONO}`;
-    ctx.fillText('10·12·26', 0, 14);
+    ctx.fillText('12·12·26', 0, 14);
     ctx.restore();
 
     const link = document.createElement('a');
-    link.download = 'an-gui-quynh-10-12.png';
+    link.download = 'an-gui-quynh-12-12.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
   }
@@ -2026,11 +2076,12 @@
 
     const BOT_QUIPS = [
       'Quỳnh ơi uống thuốc và nhỏ mắt chưa á? 🐄💗',
-      'Hăm có mún kím ai ngoài Quỳnh hớttt!',
+      'Nhắc nhẹ: nhớ uống nước ấm với giữ ấm cổ nha 🐄',
       'An nhớ má lúm nằm bên trái của Quỳnh nè 🤭',
       'Đi đường nhớ né Nguyễn Thái Học nha đại ca!',
-      'Từ 03/11 đến 10/12: 29.222 tin nhắn đều là thật ạ 💗',
-      'Lần này ôm lâu hơn 2 giây nha, không buông vội nữa đâu!'
+      'Từ 03/11 đến 12/12: 33.252 tin nhắn rồi đó 💗',
+      'Đi dạo nhớ mặc áo khoác kẻo viêm xoang nha đại ca 🧥💗',
+      'Lần này ôm lâu hơn 2 giây nha, không buông vội như 30/11 đâu!'
     ];
     let quipIdx = 0;
     let happyTimer = null;
@@ -2150,7 +2201,7 @@
     const SHAPES = [
       { label: '03/11 · Trái tim', pts: buildHeart() },
       { label: 'Hoa của Quỳnh · Cẩm tú cầu', pts: buildFlower() },
-      { label: '10/12 · Ngôi sao', pts: buildStar() },
+      { label: '12/12 · Ngôi sao', pts: buildStar() },
       { label: 'Bình an · May mắn', pts: buildClover() }
     ];
 
@@ -2349,7 +2400,7 @@
         const anyPlaying = videoEls.some((v) => !v.paused && !v.ended);
         if (!anyPlaying && musicWasPlayingBeforeVideo && bgMusic) {
           musicWasPlayingBeforeVideo = false;
-          startMusic();
+          fadeInMusic();
         }
       };
 
