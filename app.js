@@ -2294,7 +2294,7 @@
       { src: 'assets/memories/selfie-ao-trang.jpg', caption: 'Album của Quỳnh 🐄💗' },
       { src: 'assets/memories/selfie-can-mat.jpg', caption: 'Album của Quỳnh 🐄💗' },
       { src: 'assets/memories/selfie-buoi-toi.jpg', caption: 'Album của Quỳnh 🐄💗' },
-      ...Array.from({ length: 23 }, (_, i) => {
+      ...Array.from({ length: 24 }, (_, i) => {
         const num = String(i + 12).padStart(2, '0');
         return {
           src: `assets/memories/khanh-quynh/kq-photo-${num}.jpg`,
